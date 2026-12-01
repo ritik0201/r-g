@@ -131,7 +131,7 @@ export const HomeHero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#041533]/80 via-[#041533]/20 to-transparent pointer-events-none" />
 
               {/* Floating Editorial Tag */}
-              <div className="absolute bottom-[24px] left-[24px] right-[24px] backdrop-blur-[12px] bg-white/95 p-[16px] rounded-[2px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] flex items-center gap-[12px]">
+              {/* <div className="absolute bottom-[24px] left-[24px] right-[24px] backdrop-blur-[12px] bg-white/95 p-[16px] rounded-[2px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] flex items-center gap-[12px]">
                 <div className="bg-[#1b2a49] size-[40px] rounded-[2px] flex items-center justify-center shrink-0 text-[#e8c086]">
                   <Building2 className="w-[18px] h-[18px]" />
                 </div>
@@ -143,7 +143,7 @@ export const HomeHero: React.FC = () => {
                     Bespoke interventions engineered for enterprise scale.
                   </p>
                 </div>
-              </div>
+              </div> */}
             </div>
           </motion.div>
         </div>

@@ -27,54 +27,54 @@ export const TrainingDiagnosticForm: React.FC = () => {
   return (
     <section
       id="diagnostic"
-      className="py-14 sm:py-20 lg:py-24 bg-[#f4f7fb] scroll-mt-24 border-t border-slate-200/80"
+      className="py-[40px] lg:py-[48px] bg-[#f7f9ff] scroll-mt-24 border-t border-[#dee9f6]"
     >
       <Container>
-        <div className="border border-slate-200/90 shadow-md bg-white rounded-none overflow-hidden max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div className="border border-[#dee9f6] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] bg-white rounded-[4px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Navy Column (5 cols) matching Figma */}
-          <div className="lg:col-span-5 bg-[#0c192c] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-navy-900">
+          <div className="lg:col-span-5 bg-[#1b2a49] text-white p-6 sm:p-8 lg:p-[40px] flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 border border-white/10 rounded-none text-[11px] font-mono font-bold uppercase tracking-wider text-[#caa264] mb-4">
+              <div className="inline-flex items-center gap-[6px] px-[10px] py-[4px] bg-[#041533]/40 rounded-[2px] text-[11px] font-body font-semibold uppercase tracking-[1.1px] text-[#e8c086] mb-[16px]">
                 <Users className="w-3.5 h-3.5" />
                 <span>CORPORATE ENQUIRIES</span>
               </div>
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white leading-snug mb-3">
+              <h3 className="font-heading font-bold text-2xl sm:text-[26px] leading-snug text-white mb-[12px]">
                 Schedule a Technical Training Diagnostic
               </h3>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+              <p className="font-body text-[#d8e4f1] text-[13px] leading-[21.13px] mb-[24px]">
                 Connect with our technical practice leaders to customize module depths,
                 verify syllabus topics against your repos, and reserve dedicated cohort
                 schedules.
               </p>
 
-              <div className="space-y-4 pt-4 border-t border-white/10 text-xs">
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-[#caa264] shrink-0 mt-0.5" />
+              <div className="space-y-[16px] pt-[16px] border-t border-white/10 text-xs">
+                <div className="flex items-start gap-[12px]">
+                  <ShieldCheck className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-semibold text-white">
+                    <h4 className="font-body font-bold text-[13px] text-white">
                       Direct Practice Consultation
                     </h4>
-                    <p className="text-xs text-slate-400 mt-0.5 leading-snug">
+                    <p className="font-body text-[12px] text-[#8392b6] mt-0.5 leading-snug">
                       Speak directly with curriculum architects, not sales reps.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#caa264] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-[12px]">
+                  <Clock className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-semibold text-white">1-Business-Day Turnaround</h4>
-                    <p className="text-xs text-slate-400 mt-0.5 leading-snug">
+                    <h4 className="font-body font-bold text-[13px] text-white">1-Business-Day Turnaround</h4>
+                    <p className="font-body text-[12px] text-[#8392b6] mt-0.5 leading-snug">
                       Receive a full custom proposal and syllabus outline within 24 hours.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-[#caa264] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-[12px]">
+                  <Building2 className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-semibold text-white">Campus or In-House</h4>
-                    <p className="text-xs text-slate-400 mt-0.5 leading-snug">
+                    <h4 className="font-body font-bold text-[13px] text-white">Campus or In-House</h4>
+                    <p className="font-body text-[12px] text-[#8392b6] mt-0.5 leading-snug">
                       Lodha iThink, Thane West labs or on-premise boardroom deployment.
                     </p>
                   </div>
@@ -82,8 +82,8 @@ export const TrainingDiagnosticForm: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 p-4 rounded-none bg-navy-950/80 border border-navy-800 text-xs text-slate-300">
-              <span className="text-[10px] font-mono uppercase text-[#caa264] font-bold block mb-1">
+            <div className="mt-[28px] p-[16px] rounded-[4px] bg-[#041533]/50 border border-white/10 text-[12px] leading-[18px] text-[#d8e4f1]">
+              <span className="text-[10px] font-body uppercase tracking-[0.88px] text-[#e8c086] font-bold block mb-1">
                 ALLIANCE GUARANTEE
               </span>
               Technical programs co-certified by Mikado Solutions, ensuring rigorous
@@ -91,8 +91,8 @@ export const TrainingDiagnosticForm: React.FC = () => {
             </div>
           </div>
 
-          {/* Right White Form Panel (7 cols) matching Figma */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+          {/* Right White Form Panel (7 cols) */}
+          <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-[40px] flex flex-col justify-center">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 border border-emerald-200">
@@ -280,7 +280,7 @@ export const TrainingDiagnosticForm: React.FC = () => {
                 {/* Row 6: Submit Button */}
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-none bg-[#e5be75] hover:bg-[#d8af3a] text-slate-950 font-heading font-bold text-sm shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-[14px] rounded-[4px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Submit Corporate Enquiry</span>
                   <ArrowRight className="w-4 h-4 ml-1" />

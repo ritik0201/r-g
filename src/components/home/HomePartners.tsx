@@ -31,62 +31,66 @@ const strategicPartners = [
 
 /**
  * Strategic Delivery Partners Section for Home:
- * Matches exact Figma image (media_1795542254353_a5df53e1.png & media_1795542254356_04a404eb.png):
- * - Eyebrow: "INSTITUTIONAL ECOSYSTEM"
- * - Heading: "Strategic Delivery Partners"
- * - Subtitle: "We bring our clients privileged access to specialized domain-leading organizations, delivering seamless execution across every layer of the enterprise."
- * - 3 partner cards with monogram, badge, title, description, and specialization with checkmark.
+ * Matches Figma node 3:4639 exactly:
+ * - Background: #ecf4ff, py-[40px]
+ * - Centered header: #af8c56 overline, Merriweather Bold 40px #041533, #45464e subtitle
+ * - 3 white cards p-[24px] rounded-[4px]:
+ *   - 40x40 #e4effc monogram box with Liberation/Tinos Bold 15px #041533
+ *   - Plus Jakarta Sans Bold 11px #306576 badge
+ *   - Plus Jakarta Sans Bold 20px #041533 heading
+ *   - Plus Jakarta Sans Regular 13px #45464e copy
+ *   - Footer specialization & #af8c56 check icon
  */
 export const HomePartners: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-[#edf4fb] border-t border-slate-200/80">
+    <section className="py-[40px] lg:py-[48px] bg-[#ecf4ff]">
       <Container>
-        {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14 text-center mx-auto">
-          <span className="text-xs font-mono font-bold text-[#caa264] uppercase tracking-widest block mb-2">
+        <div className="max-w-[700px] mx-auto text-center mb-[40px] pt-[6.5px] flex flex-col items-center gap-[7.5px]">
+          <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56]">
             INSTITUTIONAL ECOSYSTEM
           </span>
-          <h2 className="font-heading text-primary text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight mb-3">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533]">
             Strategic Delivery Partners
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mx-auto">
-            We bring our clients privileged access to specialized domain-leading organizations, delivering seamless execution across every layer of the enterprise.
+          <p className="font-body font-normal text-[15px] leading-[24px] text-[#45464e] text-center">
+            We bring our clients privileged access to specialized domain-leading
+            organizations, delivering seamless execution across every layer of the
+            enterprise.
           </p>
         </div>
 
-        {/* 3 Partner Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
           {strategicPartners.map((partner) => (
             <div
               key={partner.name}
-              className="p-6 sm:p-7 bg-white border border-slate-200/90 shadow-2xs hover:shadow-sm rounded-none flex flex-col justify-between transition-all"
+              className="bg-white rounded-[4px] p-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between"
             >
               <div>
-                {/* Monogram Box in Soft Blue */}
-                <div className="w-10 h-10 rounded-none bg-[#f0f6fe] border border-sky-100 text-primary font-mono font-bold text-xs flex items-center justify-center mb-4">
+                <div
+                  className="bg-[#e4effc] size-[40px] rounded-[2px] flex items-center justify-center mb-[16px] font-bold text-[15px] leading-[24px] text-[#041533]"
+                  style={{ fontFamily: 'var(--font-serif-accent)' }}
+                >
                   {partner.monogram}
                 </div>
 
-                {/* Badge */}
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#306576] block mb-[4px]">
                   {partner.badge}
                 </span>
 
-                {/* Name */}
-                <h3 className="font-heading font-bold text-lg text-primary mb-2.5 leading-tight">
+                <h3 className="font-body font-bold text-[20px] leading-[28px] text-[#041533] mb-[8px]">
                   {partner.name}
                 </h3>
 
-                {/* Description */}
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[20px]">
                   {partner.description}
                 </p>
               </div>
 
-              {/* Specialization Footer with Checkmark */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">{partner.specialization}</span>
-                <CheckCircle2 className="w-4 h-4 text-[#caa264] shrink-0" />
+              <div className="pt-[12px] border-t border-[#ecf4ff] flex items-center justify-between gap-2">
+                <span className="font-body font-medium text-[11px] leading-[14px] tracking-[0.88px] text-[#45464e]">
+                  {partner.specialization}
+                </span>
+                <CheckCircle2 className="w-[16px] h-[16px] text-[#af8c56] shrink-0" />
               </div>
             </div>
           ))}

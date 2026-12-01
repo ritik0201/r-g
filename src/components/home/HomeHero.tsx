@@ -1,134 +1,147 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Building2 } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { fadeUpVariant } from '@/lib/motion';
 
 /**
  * Home Hero Component:
- * Matches exact Figma image specifications:
- * - Eyebrow with gold dash: "— CONSULTING & ADVISORY • EST. 2023"
- * - Master headline: "Technology. / Talent. / Growth." (italic, gold)
- * - Description: "Aligning technology and talent with business growth. Strategic advisory and disciplined execution for expanding enterprises across Mumbai, Thane, and beyond."
- * - Dual CTAs: "Our Services →" and "Talk to Us"
- * - Metrics Card: 35+ YEARS ADVISORY LEADERSHIP | MMR THANE & MUMBAI CORE HUB | 100% END-TO-END GOVERNANCE
- * - Right: Boardroom photo with Taj skyline and bottom INSTITUTIONAL RIGOR badge
+ * Exact Figma Desktop (3:4390 / 3:4391) & Responsive Mobile Layout:
+ * - Overline: 24px #af8c56 bar + Plus Jakarta Sans SemiBold 11px "CONSULTING & ADVISORY • EST. 2023"
+ * - Headline: Merriweather Bold 56px #041533 ("Technology. Talent.") + Liberation/Tinos Italic #af8c56 ("Growth.")
+ * - Supporting text: Plus Jakarta Sans Regular 18px #45464e
+ * - Dual CTAs: #041533 primary button ("Our Services →") & white secondary button ("Talk to Us")
+ * - Executive Metric Trust Strip: 35+, MMR, 100% in Merriweather Bold 22px + Plus Jakarta Sans Medium 11px
+ * - Right boardroom photo (#e4effc frame) with vignette overlay and Floating Editorial Tag ("INSTITUTIONAL RIGOR")
  */
 export const HomeHero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full pt-20 pb-12 sm:pt-24 sm:pb-16 lg:py-24 bg-white overflow-hidden"
+      className="relative w-full pt-[96px] pb-[40px] sm:pt-[108px] sm:pb-[48px] lg:pt-[120px] lg:pb-[48px] bg-gradient-to-b from-[#f4f8ff] via-white to-white overflow-hidden"
     >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
-          {/* Left Column: Copy, CTAs, and Metrics Card (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[24px] items-center">
+          {/* Left Column: Editorial Proposition & Authority (7 cols) */}
           <motion.div
             variants={fadeUpVariant}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 flex flex-col items-start z-10 w-full"
+            className="lg:col-span-7 flex flex-col items-start z-10 w-full lg:pr-[24px]"
           >
-            {/* Eyebrow with gold dash */}
-            <div className="flex items-center gap-2 mb-3 sm:mb-4">
-              <span className="w-5 sm:w-6 h-0.5 bg-[#caa264] rounded-full shrink-0" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider text-[#caa264] uppercase">
+            {/* Overline Metadata */}
+            <div className="flex items-center gap-[12px] pb-[8px]">
+              <span
+                className="w-[24px] h-[2px] bg-[#af8c56] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56]">
                 CONSULTING &amp; ADVISORY • EST. 2023
               </span>
             </div>
 
-            {/* Stacked Master Headline */}
-            <h1 className="font-heading font-black tracking-tight leading-[1.08] mb-4 text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.85rem] text-primary">
+            {/* Commanding Headline */}
+            <h1 className="font-heading font-bold text-[#041533] text-4xl sm:text-5xl lg:text-[56px] leading-[1.16] lg:leading-[68px] tracking-[-1.4px] pb-[16px]">
               Technology.
               <br />
               Talent.
               <br />
-              <span className="italic font-normal text-gold-500 font-heading">
+              <span
+                className="italic font-normal text-[#af8c56]"
+                style={{ fontFamily: 'var(--font-serif-accent)' }}
+              >
                 Growth.
               </span>
             </h1>
 
-            {/* Subhead Description */}
-            <p className="text-slate-600 text-xs sm:text-sm md:text-base lg:text-[1rem] leading-relaxed max-w-lg mb-6 sm:mb-8">
-              Aligning technology and talent with business growth. Strategic advisory and disciplined execution for expanding enterprises across Mumbai, Thane, and beyond.
+            {/* Supporting Statement */}
+            <p className="font-body font-normal text-[#45464e] text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[29.25px] max-w-[580px] pb-[24px]">
+              Aligning technology and talent with business growth. Strategic advisory and
+              disciplined execution for expanding enterprises across Mumbai, Thane, and beyond.
             </p>
 
             {/* Dual CTAs */}
-            <div className="flex flex-row items-center gap-3 sm:gap-4 mb-6 sm:mb-8 w-full sm:w-auto">
-              <a
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 bg-[#0c192c] hover:bg-navy-900 text-white font-semibold px-5 py-3 sm:px-6 sm:py-3.5 rounded-none text-xs sm:text-sm shadow-sm transition-all"
+            <div className="flex flex-wrap items-center gap-[16px] pb-[32px] lg:pb-[40px] w-full sm:w-auto">
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center gap-[8px] bg-[#041533] hover:bg-[#1b2a49] text-white font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[24px] py-[14px] rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors"
               >
                 <span>Our Services</span>
-                <ArrowRight className="w-4 h-4 ml-0.5" />
-              </a>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
 
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-slate-800 font-semibold px-5 py-3 sm:px-6 sm:py-3.5 rounded-none text-xs sm:text-sm border border-slate-300 shadow-2xs transition-all"
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center bg-white hover:bg-[#f7f9ff] text-[#041533] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[24px] py-[14px] rounded-[2px] border border-[#dee9f6] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors"
               >
                 Talk to Us
-              </a>
+              </Link>
             </div>
 
-            {/* 3 Metrics Strip Card matching exact image */}
-            <div className="grid grid-cols-3 bg-white border border-slate-200/90 shadow-sm p-4 sm:p-5 w-full max-w-xl rounded-none">
-              <div className="flex flex-col">
-                <span className="font-heading font-black text-2xl sm:text-3xl text-primary leading-none">
-                  35+
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-1.5 leading-snug">
-                  YEARS ADVISORY LEADERSHIP
-                </span>
-              </div>
-              <div className="flex flex-col border-x border-slate-100 px-3 sm:px-4">
-                <span className="font-heading font-black text-2xl sm:text-3xl text-primary leading-none">
-                  MMR
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-1.5 leading-snug">
-                  THANE &amp; MUMBAI CORE HUB
-                </span>
-              </div>
-              <div className="flex flex-col pl-3 sm:pl-4">
-                <span className="font-heading font-black text-2xl sm:text-3xl text-primary leading-none">
-                  100%
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-1.5 leading-snug">
-                  END-TO-END GOVERNANCE
-                </span>
+            {/* Executive Metric Trust Strip */}
+            <div className="bg-white/80 p-[16px] rounded-[4px] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] border border-[#dee9f6]/60 w-full">
+              <div className="grid grid-cols-3 gap-[16px] items-start">
+                <div className="flex flex-col">
+                  <span className="font-heading font-bold text-[20px] sm:text-[22px] leading-[32px] text-[#041533]">
+                    35+
+                  </span>
+                  <span className="font-body font-medium text-[10px] sm:text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] mt-[4px]">
+                    YEARS ADVISORY LEADERSHIP
+                  </span>
+                </div>
+
+                <div className="flex flex-col">
+                  <span className="font-heading font-bold text-[20px] sm:text-[22px] leading-[32px] text-[#041533]">
+                    MMR
+                  </span>
+                  <span className="font-body font-medium text-[10px] sm:text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] mt-[4px]">
+                    THANE &amp; MUMBAI CORE HUB
+                  </span>
+                </div>
+
+                <div className="flex flex-col">
+                  <span className="font-heading font-bold text-[20px] sm:text-[22px] leading-[32px] text-[#041533]">
+                    100%
+                  </span>
+                  <span className="font-body font-medium text-[10px] sm:text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] mt-[4px]">
+                    END-TO-END GOVERNANCE
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Boardroom Meeting Photo with INSTITUTIONAL RIGOR badge (5 cols) */}
+          {/* Right Column: Boardroom Visual Anchor (5 cols) */}
           <motion.div
             variants={fadeUpVariant}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-5 relative w-full mt-6 lg:mt-0 flex justify-center"
+            className="lg:col-span-5 relative w-full flex justify-center"
           >
-            <div className="relative w-full max-w-md lg:max-w-[460px]">
-              <div className="relative rounded-none overflow-hidden shadow-2xl border border-slate-300 aspect-[4/4.8] max-h-[440px] sm:max-h-[480px] lg:max-h-[520px] bg-slate-100">
-                <img
-                  src="/images/hero-meeting.jpg"
-                  alt="R&G Strategic Executive Consulting Meeting"
-                  className="w-full h-full object-cover object-center rounded-none"
-                  loading="eager"
-                />
+            <div className="relative w-full rounded-[4px] overflow-hidden bg-[#e4effc] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] h-[420px] sm:h-[500px] lg:h-[599px]">
+              <img
+                src="/images/hero-meeting.jpg"
+                alt="R&G Strategic Executive Consulting Meeting"
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+              />
 
-                {/* INSTITUTIONAL RIGOR Overlay Card at bottom of photo */}
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-slate-200 p-3 sm:p-3.5 shadow-lg flex items-center gap-3 rounded-none">
-                  <div className="w-9 h-9 rounded-none bg-[#0c192c] text-[#caa264] flex items-center justify-center shrink-0">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-primary block leading-none">
-                      INSTITUTIONAL RIGOR
-                    </span>
-                    <p className="text-[11px] sm:text-xs text-slate-600 leading-snug mt-1 truncate sm:whitespace-normal">
-                      Bespoke interventions engineered for enterprise scale.
-                    </p>
-                  </div>
+              {/* Architectural Understated Vignette Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#041533]/80 via-[#041533]/20 to-transparent pointer-events-none" />
+
+              {/* Floating Editorial Tag */}
+              <div className="absolute bottom-[24px] left-[24px] right-[24px] backdrop-blur-[12px] bg-white/95 p-[16px] rounded-[2px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] flex items-center gap-[12px]">
+                <div className="bg-[#1b2a49] size-[40px] rounded-[2px] flex items-center justify-center shrink-0 text-[#e8c086]">
+                  <Building2 className="w-[18px] h-[18px]" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] block">
+                    INSTITUTIONAL RIGOR
+                  </span>
+                  <p className="font-body font-medium text-[13px] leading-[20px] text-[#121d26] text-left">
+                    Bespoke interventions engineered for enterprise scale.
+                  </p>
                 </div>
               </div>
             </div>

@@ -38,21 +38,21 @@ export const ContactInquiryForm: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-none border border-slate-200/90 shadow-2xs p-6 sm:p-8 md:p-10">
-      <div className="flex items-center justify-between gap-3 mb-2">
-        <h2 className="font-heading font-bold text-xl sm:text-2xl md:text-3xl text-slate-900">
+    <div className="bg-white rounded-[8px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] p-[24px] sm:p-[40px]">
+      <div className="flex items-center justify-between gap-3 pb-[8px]">
+        <h2 className="font-heading font-bold text-xl sm:text-[22px] leading-[32px] text-[#041533]">
           Send an Advisory Inquiry
         </h2>
-        <span className="bg-[#0c192c] text-white text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none shadow-2xs shrink-0">
+        <span className="bg-[#1b2a49] text-[#e8c086] font-body font-medium text-[11px] leading-[14px] tracking-[0.55px] uppercase px-[8px] py-[2px] rounded-[2px] shrink-0">
           DIRECT ROUTING
         </span>
       </div>
-      <p className="text-xs sm:text-sm text-slate-500 mb-5 leading-relaxed">
+      <p className="font-body font-normal text-[13px] leading-[20px] text-[#45464e] pb-[16px]">
         Inquiries route directly to senior consulting directors and practice leads at our
         Lodha iThink executive desk.
       </p>
 
-      <div className="w-full h-px bg-slate-100 mb-6" />
+      <div className="w-full h-px bg-[#dee9f6] mb-[24px]" />
 
       {isSubmitted ? (
         <div className="p-6 sm:p-8 rounded-none bg-emerald-50 border border-emerald-200 text-center space-y-3">
@@ -229,12 +229,10 @@ export const ContactInquiryForm: React.FC = () => {
           </div>
 
           {/* Row 5: Corporate Confidentiality Box */}
-          <div className="bg-[#f0f6fc] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3">
-            <div className="w-6 h-6 rounded-none bg-blue-100/70 text-[#caa264] flex items-center justify-center shrink-0 mt-0.5">
-              <Lock className="w-3.5 h-3.5" />
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              <strong className="font-semibold text-slate-800">
+          <div className="bg-[#ecf4ff] rounded-[4px] p-[12px] flex items-start gap-[12px]">
+            <Lock className="w-4 h-4 text-[#306576] shrink-0 mt-0.5" />
+            <p className="font-body text-[13px] leading-[20px] text-[#45464e]">
+              <strong className="font-semibold text-[#041533]">
                 Corporate Confidentiality:
               </strong>{' '}
               Your data is kept strictly confidential under institutional corporate NDA
@@ -243,19 +241,19 @@ export const ContactInquiryForm: React.FC = () => {
           </div>
 
           {/* Row 6: Dispatch Action Strip matching Figma */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3.5 pt-3 border-t border-slate-100">
-            <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-slate-500 uppercase">
-              <span className="w-2 h-2 rounded-full bg-slate-700" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3.5 pt-[8px]">
+            <div className="flex items-center gap-[8px] font-body font-medium text-[11px] leading-[14px] tracking-[0.55px] text-[#45464e] uppercase">
+              <span className="size-[8px] rounded-[12px] bg-[#306576]" />
               <span>READY FOR DISPATCH</span>
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-none bg-[#d8af3a] hover:bg-[#c59c25] text-slate-950 font-heading font-bold text-xs sm:text-sm shadow-2xs transition-all disabled:opacity-70 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-[8px] px-[40px] py-[14px] rounded-[4px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] transition-all disabled:opacity-70 cursor-pointer"
             >
               <span>{isSubmitting ? 'Routing...' : 'Send Inquiry'}</span>
-              <Play className="w-2.5 h-2.5 fill-slate-950 text-slate-950" />
+              <Play className="w-2.5 h-2.5 fill-[#041533] text-[#041533]" />
             </button>
           </div>
         </form>

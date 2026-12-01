@@ -26,7 +26,7 @@ export const AboutArchitecture: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
           {/* Left Card: Led Directly by R&G (Navy Card) */}
-          <div className="rounded-none bg-[#091b2e] text-white p-6 sm:p-8 shadow-xl flex flex-col justify-between border border-navy-900">
+          <div className="rounded-[4px] bg-[#1b2a49] text-white p-6 sm:p-8 shadow-md flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none bg-white/10 text-gold-300 border border-white/15 flex items-center gap-1.5">

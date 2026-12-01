@@ -62,52 +62,51 @@ const workflowSteps = [
 
 /**
  * The R&G Advantage & How We Work (Side-by-side Section):
- * Matches exact Figma image (media_1795542254353_a5df53e1.png):
- * - Left: "OPERATING ARCHITECTURE" -> "The R&G Advantage" -> 4 icon-based cards
- * - Right: "STRUCTURED DELIVERY" -> "How We Work" -> 4 numbered milestone cards
- * Side-by-side on desktop, stacking cleanly on mobile.
+ * Matches Figma node 3:4537 exactly:
+ * - Left: Plus Jakarta Sans overline #af8c56, Merriweather Bold 40px #041533,
+ *   4 white cards with #1b2a49 32x32 icon box, Plus Jakarta Sans Bold 17px title
+ * - Right: 4 white step cards p-[24px] with gold serif number, Plus Jakarta Sans Bold 20px title,
+ *   #e4effc milestone pill (#041533 text)
  */
 export const HomeAdvantageWorkflow: React.FC = () => {
   return (
-    <section
-      id="advantage"
-      className="py-16 sm:py-20 lg:py-28 bg-[#fdfefe] border-t border-slate-200/80 relative"
-    >
+    <section id="advantage" className="py-[40px] lg:py-[48px] bg-[#f7f9ff]/60 relative">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-start">
-          {/* =========================================================================
-              LEFT COLUMN: The R&G Advantage (6 cols)
-             ========================================================================= */}
-          <div className="lg:col-span-6 flex flex-col">
-            <span className="text-xs font-mono font-bold text-[#caa264] uppercase tracking-widest block mb-2">
-              OPERATING ARCHITECTURE
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[2.65rem] text-primary tracking-tight leading-tight mb-3">
-              The R&amp;G Advantage
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-[0.95rem] leading-relaxed mb-6 sm:mb-8">
-              We reject disconnected consulting models where technology advisors propose unstaffed theoretical roadmaps. Our engagement framework guarantees accountable ownership from strategy through daily execution.
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-[24px] items-stretch">
+          {/* LEFT COLUMN: The R&G Advantage (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col justify-between lg:pr-[16px]">
+            <div className="pb-[24px] pt-[6.5px]">
+              <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] block mb-[7.5px]">
+                OPERATING ARCHITECTURE
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533] mb-[8.5px]">
+                The R&amp;G Advantage
+              </h2>
+              <p className="font-body font-normal text-[15px] leading-[24px] text-[#45464e]">
+                We reject disconnected consulting models where technology advisors propose
+                unstaffed theoretical roadmaps. Our engagement framework guarantees
+                accountable ownership from strategy through daily execution.
+              </p>
+            </div>
 
-            {/* 4 Advantage Cards Stacked */}
-            <div className="space-y-3.5 sm:space-y-4">
+            {/* 4 Advantage Cards */}
+            <div className="space-y-[16px]">
               {advantageItems.map((item) => {
                 const Icon = item.icon;
 
                 return (
                   <div
                     key={item.title}
-                    className="p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-xs rounded-none transition-all flex items-start gap-3.5"
+                    className="bg-white p-[16px] rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-start gap-[16px]"
                   >
-                    {/* Dark Navy Square Icon Container */}
-                    <div className="w-9 h-9 rounded-none bg-[#0c192c] text-[#caa264] flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
+                    <div className="bg-[#1b2a49] text-[#e8c086] size-[32px] rounded-[2px] flex items-center justify-center shrink-0 mt-[2px]">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-heading font-bold text-sm sm:text-base text-primary mb-1">
+                      <h4 className="font-body font-bold text-[17px] leading-[24px] text-[#041533] mb-[4px]">
                         {item.title}
-                      </h3>
-                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                      </h4>
+                      <p className="font-body font-normal text-[13px] leading-[20px] text-[#45464e]">
                         {item.description}
                       </p>
                     </div>
@@ -117,50 +116,50 @@ export const HomeAdvantageWorkflow: React.FC = () => {
             </div>
           </div>
 
-          {/* =========================================================================
-              RIGHT COLUMN: How We Work (6 cols)
-             ========================================================================= */}
-          <div className="lg:col-span-6 flex flex-col mt-10 lg:mt-0">
-            <span className="text-xs font-mono font-bold text-[#caa264] uppercase tracking-widest block mb-2">
-              STRUCTURED DELIVERY
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[2.65rem] text-primary tracking-tight leading-tight mb-3">
-              How We Work
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-[0.95rem] leading-relaxed mb-6 sm:mb-8">
-              Our sequential engagement methodology mitigates risk, accelerates deployment, and ensures complete institutional knowledge retention.
-            </p>
+          {/* RIGHT COLUMN: How We Work (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col justify-between lg:pl-[16px]">
+            <div className="pb-[24px] pt-[6.5px]">
+              <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] block mb-[7.5px]">
+                STRUCTURED DELIVERY
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533] mb-[8.5px]">
+                How We Work
+              </h2>
+              <p className="font-body font-normal text-[15px] leading-[24px] text-[#45464e]">
+                Our sequential engagement methodology mitigates risk, accelerates
+                deployment, and ensures complete institutional knowledge retention.
+              </p>
+            </div>
 
-            {/* 4 Methodology Steps Stacked */}
-            <div className="space-y-3.5 sm:space-y-4">
-              {workflowSteps.map((step) => {
-                return (
-                  <div
-                    key={step.step}
-                    className="p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-xs rounded-none transition-all"
-                  >
-                    {/* Header Row: Step Number, Title, and Milestone Badge */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-slate-100">
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono font-bold text-base text-[#caa264]">
-                          {step.step}
-                        </span>
-                        <h3 className="font-heading font-bold text-sm sm:text-base text-primary">
-                          {step.title}
-                        </h3>
-                      </div>
-                      <span className="text-[10px] font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200/60 px-2 py-0.5 rounded-none uppercase tracking-wider">
-                        {step.milestone}
+            {/* 4 Framework Steps */}
+            <div className="space-y-[24px] lg:pl-[24px]">
+              {workflowSteps.map((step) => (
+                <div
+                  key={step.step}
+                  className="bg-white p-[24px] rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[8px]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-[8px]">
+                      <span
+                        className="font-bold text-[18px] leading-[24px] text-[#af8c56]"
+                        style={{ fontFamily: 'var(--font-serif-accent)' }}
+                      >
+                        {step.step}
                       </span>
+                      <h4 className="font-body font-bold text-[20px] leading-[28px] text-[#041533]">
+                        {step.title}
+                      </h4>
                     </div>
-
-                    {/* Step Description */}
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1.5">
-                      {step.description}
-                    </p>
+                    <span className="bg-[#e4effc] text-[#041533] font-body font-semibold text-[11px] leading-[14px] tracking-[0.88px] uppercase px-[8px] py-[2px] rounded-[2px]">
+                      {step.milestone}
+                    </span>
                   </div>
-                );
-              })}
+
+                  <p className="font-body font-normal text-[13px] leading-[20px] text-[#45464e]">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

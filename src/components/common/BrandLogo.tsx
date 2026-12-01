@@ -44,18 +44,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <div className={cn('flex flex-col items-start select-none leading-none', className)}>
       <div
         className={cn(
-          'flex items-baseline font-heading font-black tracking-tight leading-none',
+          'flex items-baseline font-heading font-bold tracking-[-0.55px] leading-none',
           currentSize.headline,
-          isDark ? 'text-white' : 'text-primary'
+          isDark ? 'text-white' : 'text-[#041533]'
         )}
       >
         <span>R</span>
         <span
           className={cn(
-            'font-serif italic font-medium',
+            'italic font-bold',
             currentSize.ampersand,
-            isDark ? 'text-gold-400' : 'text-[#b88c29]'
+            isDark ? 'text-[#e8c086]' : 'text-[#af8c56]'
           )}
+          style={{ fontFamily: 'var(--font-serif-accent)' }}
         >
           &amp;
         </span>
@@ -63,9 +64,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </div>
       <span
         className={cn(
-          'font-sans font-bold uppercase leading-tight font-body',
-          currentSize.subline,
-          isDark ? 'text-slate-300' : 'text-slate-700'
+          'font-body font-semibold uppercase leading-[14px] text-[10px] sm:text-[11px] tracking-[1.1px] mt-0.5',
+          isDark ? 'text-[#8392b6]' : 'text-[#45464e]'
         )}
       >
         CONSULTANCY SERVICES

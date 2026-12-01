@@ -8,36 +8,42 @@ import { Container } from '@/components/common/Container';
  */
 export const TrainingQuote: React.FC = () => {
   return (
-    <section className="py-12 sm:py-16 bg-white">
+    <section className="py-[40px] bg-[#f7f9ff]">
       <Container>
-        <div className="p-6 sm:p-9 rounded-none bg-white border-l-4 border-[#caa264] border-y border-r border-slate-200 shadow-2xs max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="p-[32px] lg:p-[48px] rounded-[2px] bg-white border-l-[6px] border-[#af8c56] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex flex-col lg:flex-row lg:items-center justify-between gap-[32px]">
           {/* Left: Quote & Advisory Principle */}
-          <div className="max-w-2xl">
-            <span className="text-3xl font-serif text-[#caa264] leading-none block mb-2 select-none">
+          <div className="max-w-[768px] lg:pl-[16px]">
+            <span
+              className="text-3xl text-[#af8c56] opacity-80 leading-none block mb-[8px] select-none"
+              style={{ fontFamily: 'var(--font-serif-accent)' }}
+            >
               &ldquo;
             </span>
-            <blockquote className="font-heading italic text-base sm:text-lg md:text-xl text-slate-800 leading-relaxed mb-4">
+            <blockquote
+              className="italic text-xl sm:text-2xl lg:text-[28px] lg:leading-[45.5px] text-[#041533] mb-[16px]"
+              style={{ fontFamily: 'var(--font-serif-accent)' }}
+            >
               &ldquo;Sustainable technological modernization starts with upskilling the
               engineers who build and own your core intellectual property.&rdquo;
             </blockquote>
-            <div className="flex items-center gap-2">
-              <span className="w-4 h-0.5 bg-[#caa264]" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
+            <div className="flex items-center gap-[12px] pt-[8px]">
+              <span className="w-[24px] h-[2px] bg-[#af8c56]" />
+              <span className="font-body font-semibold text-[14px] leading-[20px] tracking-[0.35px] uppercase text-[#121d26]">
                 ADVISORY PRINCIPLE • TECHNICAL PRACTICE GROUP
               </span>
             </div>
           </div>
 
-          {/* Right: Partner Accreditation Pill Card matching Figma */}
-          <div className="p-5 sm:p-6 rounded-none bg-[#f0f6fc] border border-blue-100 shadow-2xs shrink-0 w-full lg:w-auto min-w-[280px]">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-900 block mb-2">
+          {/* Right: Partner Accreditation Pill Card */}
+          <div className="p-[20px] rounded-[2px] bg-[#ecf4ff] shrink-0 w-full lg:w-auto flex flex-col lg:items-end gap-[8px]">
+            <span className="font-body font-bold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#306576]">
               PARTNER ACCREDITATION
             </span>
-            <div className="flex items-center gap-2 text-primary font-heading font-bold text-xs sm:text-sm mb-1">
-              <ShieldCheck className="w-4 h-4 text-[#caa264] shrink-0" />
+            <div className="flex items-center gap-[8px] text-[#041533] font-body font-bold text-[15px] leading-[24px]">
+              <ShieldCheck className="w-4 h-4 text-[#af8c56] shrink-0" />
               <span>Mikado Solutions Certified Delivery</span>
             </div>
-            <span className="text-xs text-slate-500 pl-6 block">
+            <span className="font-body font-normal text-[13px] leading-[20px] text-[#45464e]">
               Thane West Delivery Center
             </span>
           </div>

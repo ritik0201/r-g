@@ -1,7 +1,6 @@
 import React from 'react';
 import { Clock, Download } from 'lucide-react';
 import { Container } from '@/components/common/Container';
-import { Card } from '@/components/common/Card';
 
 const tracks = [
   {
@@ -64,77 +63,88 @@ const tracks = [
  */
 export const TrainingTracks: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-white relative">
+    <section className="py-[40px] lg:py-[48px] bg-white relative">
       <Container>
-        {/* Header matching Figma */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-10 sm:mb-14">
-          <div className="lg:col-span-7">
-            <span className="eyebrow text-xs font-bold text-[#caa264] tracking-widest uppercase font-mono mb-2 block">
+        {/* Header matching Figma 3:2964 */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px] mb-[24px]">
+          <div className="pt-[6.5px]">
+            <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] block mb-[7.5px]">
               FLAGSHIP CURRICULA
             </span>
-            <h2 className="heading-section text-primary text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+            <h2 className="font-heading font-normal text-2xl sm:text-3xl lg:text-[28px] lg:leading-[40px] text-[#041533]">
               Core Corporate Engineering Tracks
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed">
+          <div className="max-w-[448px]">
+            <p className="font-body font-normal text-[13px] leading-[20px] text-[#45464e]">
               Structured technical immersions designed for immediate deployment value.
               Cohorts are limited to corporate sponsorships to preserve rigor.
             </p>
           </div>
         </div>
 
-        {/* 3 Tracks Grid matching Figma */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Tracks Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
           {tracks.map((track) => (
-            <Card
+            <div
               key={track.id}
-              className="p-6 sm:p-7 bg-white border border-slate-200/90 rounded-none shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full"
+              className="p-[24px] bg-white border border-[#dee9f6]/60 rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between h-full"
             >
               <div>
                 {/* Top Badge & Duration */}
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between pb-[8px] mb-[8px]">
                   <span
-                    className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none border ${
+                    className={`font-body font-semibold text-[11px] leading-[14px] tracking-[0.88px] uppercase px-[10px] py-[4px] rounded-[2px] ${
                       track.isHighDemand
-                        ? 'bg-sky-100/90 text-sky-900 border-sky-300 font-extrabold'
-                        : 'bg-sky-50 text-sky-800 border-sky-200/60'
+                        ? 'bg-[#b3e8fb] text-[#34697a]'
+                        : 'bg-[#e4effc] text-[#45464e]'
                     }`}
                   >
                     {track.badgeText}
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 font-mono">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" /> {track.duration}
+                  <span className="font-body font-bold text-[12px] leading-[16px] tracking-[0.72px] text-[#306576] flex items-center gap-[4px]">
+                    <Clock className="w-[13px] h-[13px] text-[#306576]" />
+                    {track.duration}
                   </span>
                 </div>
 
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-primary mb-2.5 leading-snug">
+                <h3 className="font-heading font-bold text-[20px] lg:text-[22px] leading-[32px] text-[#041533] mb-[8px] pt-[4px]">
                   {track.title}
                 </h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
+                <p className="font-body font-normal text-[13px] leading-[20px] text-[#45464e] pb-[12px]">
                   {track.description}
                 </p>
 
-                {/* Delivery Mode & Target Engineers */}
-                <div className="py-3 border-y border-slate-100 mb-5 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-400 font-mono text-[11px]">Delivery Mode:</span>
-                    <span className="text-primary font-semibold">{track.deliveryMode}</span>
+                {/* Delivery Mode & Target Engineers Box */}
+                <div className="bg-[#ecf4ff] rounded-[2px] p-[8px] space-y-[8px] mb-[16px]">
+                  <div className="flex items-center justify-between text-[13px] leading-[20px]">
+                    <span className="font-body font-medium text-[#45464e]">
+                      Delivery Mode:
+                    </span>
+                    <span className="font-body font-semibold text-[#041533]">
+                      {track.deliveryMode}
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-400 font-mono text-[11px]">Target Engineers:</span>
-                    <span className="text-primary font-semibold">{track.targetEngineers}</span>
+                  <div className="flex items-center justify-between text-[13px] leading-[20px]">
+                    <span className="font-body font-medium text-[#45464e]">
+                      Target Engineers:
+                    </span>
+                    <span className="font-body font-semibold text-[#041533]">
+                      {track.targetEngineers}
+                    </span>
                   </div>
                 </div>
 
                 {/* Core Learning Modules */}
-                <h4 className="text-[10px] font-mono uppercase font-bold tracking-wider text-slate-800 mb-3">
+                <h4 className="font-body font-bold text-[12px] leading-[16px] tracking-[0.6px] uppercase text-[#041533] mb-[8px]">
                   CORE LEARNING MODULES
                 </h4>
-                <ul className="space-y-2 text-xs text-slate-600 mb-6">
+                <ul className="space-y-[8px] text-[13px] leading-[20px] text-[#121d26] font-body mb-[24px]">
                   {track.modules.map((mod, idx) => (
-                    <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                      <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                    <li key={idx} className="flex items-start gap-[8px]">
+                      <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">
+                        ✦
+                      </span>
                       <span>{mod}</span>
                     </li>
                   ))}
@@ -142,23 +152,23 @@ export const TrainingTracks: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-2 pt-4 border-t border-slate-100">
+              <div className="space-y-[8px] pt-[16px] border-t border-[#ecf4ff]">
                 <a
                   href="#diagnostic"
-                  className="w-full py-2.5 rounded-none bg-[#0c192c] hover:bg-navy-900 text-white font-semibold text-xs sm:text-sm text-center block transition-colors shadow-2xs"
+                  className="w-full py-[12px] rounded-[2px] bg-[#041533] hover:bg-[#1b2a49] text-white font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] text-center block drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors"
                 >
                   Enquire for Team
                 </a>
                 <button
                   type="button"
                   onClick={() => alert(`Downloading ${track.title} Syllabus (PDF)...`)}
-                  className="w-full py-2 rounded-none bg-transparent hover:bg-slate-50 text-slate-600 hover:text-primary font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full py-[10px] rounded-[2px] bg-[#ecf4ff] hover:bg-[#e4effc] text-[#041533] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] flex items-center justify-center gap-[6px] transition-colors cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-[12px] h-[12px]" />
                   <span>Download Syllabus (PDF)</span>
                 </button>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </Container>

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Eye, CheckCircle2, Gem } from 'lucide-react';
 import { Container } from '@/components/common/Container';
-import { Card } from '@/components/common/Card';
 
 /**
  * Three Operational Principles Component for About page:
@@ -9,100 +8,109 @@ import { Card } from '@/components/common/Card';
  */
 export const AboutTenets: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-[#f8fafc]/80 border-y border-slate-200/80">
+    <section className="py-[40px] lg:py-[48px] bg-[#ecf4ff] border-y border-[#dee9f6]">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-10 sm:mb-14">
-          <div className="lg:col-span-7">
-            <span className="eyebrow text-xs font-bold text-accent tracking-widest uppercase font-mono mb-2 block">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px] mb-[32px]">
+          <div className="max-w-[672px]">
+            <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] mb-[7.5px] block">
               OUR OPERATING PRINCIPLES
             </span>
-            <h2 className="heading-section text-primary text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533]">
               Structured for High Trust and Accountability
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed">
+          <div className="max-w-[420px]">
+            <p className="font-body font-normal text-[15px] leading-[24px] text-[#45464e]">
               Our guiding ethos dictates every diagnostic audit, supplier negotiation,
               and executive placement we undertake.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
           {/* Card 01 */}
-          <Card className="p-6 sm:p-7 bg-white border border-slate-200/90 rounded-none shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full">
+          <div className="p-[24px] bg-white rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-sky-200">
+              <div className="flex items-center justify-between mb-[16px]">
+                <span
+                  className="font-bold text-[32px] leading-[40px] text-[#af8c56] opacity-70"
+                  style={{ fontFamily: 'var(--font-serif-accent)' }}
+                >
                   01
                 </span>
-                <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100 text-sky-700 flex items-center justify-center">
+                <div className="size-[36px] rounded-[2px] bg-[#ecf4ff] text-[#306576] flex items-center justify-center">
                   <Eye className="w-4 h-4" />
                 </div>
               </div>
-              <h3 className="font-heading font-bold text-lg sm:text-xl text-primary mb-3">
+              <h3 className="font-heading font-bold text-[20px] leading-[28px] text-[#041533] mb-[10px]">
                 Absolute Transparency
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+              <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[20px]">
                 We conduct unbiased vendor evaluations free from hidden commissions or
                 licensing kickbacks. Our clients receive uncompromisingly candid architectural
                 audits and straight-talking counsel.
               </p>
             </div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 pt-3 border-t border-slate-100">
+            <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.88px] uppercase text-[#306576] pt-[12px] border-t border-[#ecf4ff]">
               VENDOR NEUTRALITY GUARANTEE
             </span>
-          </Card>
+          </div>
 
           {/* Card 02 */}
-          <Card className="p-6 sm:p-7 bg-white border border-slate-200/90 rounded-none shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full">
+          <div className="p-[24px] bg-white rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-sky-200">
+              <div className="flex items-center justify-between mb-[16px]">
+                <span
+                  className="font-bold text-[32px] leading-[40px] text-[#af8c56] opacity-70"
+                  style={{ fontFamily: 'var(--font-serif-accent)' }}
+                >
                   02
                 </span>
-                <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100 text-sky-700 flex items-center justify-center">
+                <div className="size-[36px] rounded-[2px] bg-[#ecf4ff] text-[#306576] flex items-center justify-center">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
               </div>
-              <h3 className="font-heading font-bold text-lg sm:text-xl text-primary mb-3">
+              <h3 className="font-heading font-bold text-[20px] leading-[28px] text-[#041533] mb-[10px]">
                 Execution Discipline
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+              <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[20px]">
                 Strategy without weekly rigor is overhead. Every initiative is benchmarked
                 against rigorous governance milestones, weekly sprint accountability, and
                 executive sponsor health metrics.
               </p>
             </div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 pt-3 border-t border-slate-100">
+            <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.88px] uppercase text-[#306576] pt-[12px] border-t border-[#ecf4ff]">
               WEEKLY MILESTONE AUDITS
             </span>
-          </Card>
+          </div>
 
           {/* Card 03 */}
-          <Card className="p-6 sm:p-7 bg-white border border-slate-200/90 rounded-none shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full">
+          <div className="p-[24px] bg-white rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-sky-200">
+              <div className="flex items-center justify-between mb-[16px]">
+                <span
+                  className="font-bold text-[32px] leading-[40px] text-[#af8c56] opacity-70"
+                  style={{ fontFamily: 'var(--font-serif-accent)' }}
+                >
                   03
                 </span>
-                <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100 text-sky-700 flex items-center justify-center">
+                <div className="size-[36px] rounded-[2px] bg-[#ecf4ff] text-[#306576] flex items-center justify-center">
                   <Gem className="w-4 h-4" />
                 </div>
               </div>
-              <h3 className="font-heading font-bold text-lg sm:text-xl text-primary mb-3">
+              <h3 className="font-heading font-bold text-[20px] leading-[28px] text-[#041533] mb-[10px]">
                 Enduring Partnerships
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+              <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[20px]">
                 We measure advisory efficacy in multi-year organizational maturity rather
                 than rapid ticket turnaround. Over 85% of our client relationships span
                 continuous growth iterations.
               </p>
             </div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 pt-3 border-t border-slate-100">
+            <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.88px] uppercase text-[#306576] pt-[12px] border-t border-[#ecf4ff]">
               LONG-TERM VALUE ALIGNMENT
             </span>
-          </Card>
+          </div>
         </div>
       </Container>
     </section>

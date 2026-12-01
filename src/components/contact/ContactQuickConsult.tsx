@@ -8,26 +8,26 @@ import { siteConfig } from '@/data/site';
  */
 export const ContactQuickConsult: React.FC = () => {
   return (
-    <div className="bg-[#0e1e38] text-white rounded-none p-6 sm:p-7 shadow-md border border-navy-900">
-      <div className="flex items-center gap-1.5 text-[#caa264] text-[11px] font-mono font-bold tracking-widest uppercase mb-2">
+    <div className="bg-[#1b2a49] text-white rounded-[8px] p-[24px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] relative overflow-hidden">
+      <div className="flex items-center gap-[8px] text-[#e8c086] font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase mb-[8px]">
         <Zap className="w-3.5 h-3.5" />
         <span>EXECUTIVE PRIORITY</span>
       </div>
 
-      <h3 className="font-heading font-bold text-lg sm:text-xl text-white mb-2">
+      <h3 className="font-heading font-bold text-[22px] leading-[32px] text-white mb-[8px]">
         Prefer an immediate consultation?
       </h3>
-      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+      <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#d8e4f1] mb-[16px]">
         Book a direct 30-minute discovery call with Mr. Sanjay Makhija, Principal Partner,
         to evaluate organizational compatibility and engagement framework.
       </p>
 
       <a
         href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`}
-        className="w-full bg-white hover:bg-slate-100 text-slate-950 font-heading font-bold text-xs sm:text-sm px-4 py-3 rounded-none flex items-center justify-between shadow-2xs transition-all group"
+        className="w-full bg-white hover:bg-[#f7f9ff] text-[#041533] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[16px] py-[12px] rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-between transition-all group"
       >
         <span>Book Direct Call</span>
-        <ArrowRight className="w-4 h-4 text-slate-600 group-hover:translate-x-1 transition-transform" />
+        <ArrowRight className="w-4 h-4 text-[#041533] group-hover:translate-x-1 transition-transform" />
       </a>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, PhoneCall, Calendar } from 'lucide-react';
+import { Menu, X, PhoneCall, Calendar, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigationLinks } from '@/data/navigation';
 import { siteConfig } from '@/data/site';
@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils';
 
 /**
  * Top Navigation Bar:
- * Features institutional brand wordmark, desktop navigation, and a refined mobile drawer
- * matching the user's mobile reference screenshots.
+ * Matches Figma Desktop Header (height 80px, backdrop blur, #af8c56 bottom underline,
+ * #e8c086 "Book a consultation" CTA, and dark #041533 profile badge) + Mobile Drawer.
  */
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,11 +38,11 @@ export const Navbar: React.FC = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-slate-200/80',
-          isScrolled ? 'shadow-nav py-2.5 sm:py-3' : 'py-3 sm:py-4'
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-[24px] shadow-[0px_1px_8px_0px_rgba(27,42,73,0.05)]',
+          isScrolled ? 'h-[72px] sm:h-[80px]' : 'h-[72px] sm:h-[80px]'
         )}
       >
-        <div className="container-page flex items-center justify-between gap-3 sm:gap-4">
+        <div className="container-page h-full flex items-center justify-between gap-3 sm:gap-4">
           {/* Brand Logo - Institutional wordmark */}
           <Link
             to="/"
@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
 
           {/* Desktop Navigation Links */}
           <nav
-            className="hidden md:flex items-center gap-7 lg:gap-8"
+            className="hidden md:flex items-center gap-[32px]"
             aria-label="Main Navigation"
           >
             {navigationLinks.map((link) => {
@@ -68,42 +68,35 @@ export const Navbar: React.FC = () => {
                   key={link.id}
                   to={link.href}
                   className={cn(
-                    'relative py-1 text-sm font-medium transition-colors',
+                    'relative transition-colors font-body whitespace-nowrap',
                     isActive
-                      ? 'text-primary font-bold'
-                      : 'text-slate-600 hover:text-primary'
+                      ? 'text-[#041533] font-bold text-[15px] leading-[24px] pb-[6px] border-b-2 border-[#af8c56]'
+                      : 'text-[#45464e] hover:text-[#041533] font-semibold text-[14px] leading-[20px] tracking-[0.56px]'
                   )}
                 >
                   {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Right Action Cluster */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* CTA Button (Desktop) - Gold "Book a consultation" matching Figma */}
+          <div className="flex items-center gap-[16px] shrink-0">
+            {/* CTA Button (Desktop) - #e8c086 "Book a consultation" matching Figma */}
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center justify-center font-bold text-xs sm:text-sm py-2 px-4 sm:px-5 bg-[#d8af3a] hover:bg-[#c59c25] text-navy-950 shadow-sm rounded-none transition-colors"
+              className="hidden sm:inline-flex items-center justify-center font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[24px] py-[12px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)] rounded-[4px] transition-colors whitespace-nowrap"
             >
               Book a consultation
             </Link>
 
-            {/* Profile Avatar Button (Desktop matching Figma) */}
+            {/* Profile Avatar Button (Desktop matching Figma 32x32 rounded-[12px] #041533) */}
             <Link
               to="/contact"
-              className="hidden sm:flex w-8 h-8 rounded-full bg-primary text-white items-center justify-center hover:bg-primary-light transition-colors shadow-2xs"
+              className="hidden sm:flex size-[32px] rounded-[12px] bg-[#041533] text-white items-center justify-center hover:bg-[#1b2a49] transition-colors shadow-2xs"
               aria-label="Client portal"
             >
-              <span className="text-[11px] font-mono font-bold">R&amp;G</span>
+              <User className="w-3.5 h-3.5" />
             </Link>
 
             {/* Mobile Header Quick Dial Button */}

@@ -10,7 +10,7 @@ import { Container } from '@/components/common/Container';
  */
 export const ServicesShowcase: React.FC = () => {
   return (
-    <div className="py-10 sm:py-16 bg-[#f4f7fb]">
+    <div className="py-10 sm:py-16 bg-[#f7f9ff]">
       <Container>
         {/* =========================================================================
             PRACTICE 01: Strategic IT Consultancy & Advisory
@@ -30,7 +30,7 @@ export const ServicesShowcase: React.FC = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#0c192c]/95 text-white border border-white/10 shadow-sm">
+                <span className="absolute bottom-3 left-3 text-[10px] font-body font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] bg-[#1b2a49]/95 text-[#e8c086] shadow-sm">
                   PRACTICE 01 // ARCHITECTURE &amp; CLOUD
                 </span>
               </div>
@@ -38,17 +38,17 @@ export const ServicesShowcase: React.FC = () => {
 
             {/* Content (Right) */}
             <div className="lg:col-span-6 flex flex-col items-start">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#caa264] mb-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-body font-semibold uppercase tracking-[1.1px] text-[#af8c56] mb-2">
                 <span>01</span>
-                <span className="text-slate-400">•</span>
+                <span className="text-[#45464e]">•</span>
                 <span>ENTERPRISE ADVISORY</span>
               </div>
 
-              <h2 className="font-heading text-primary text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+              <h2 className="font-heading text-[#041533] text-2xl sm:text-3xl font-bold tracking-[-0.5px] mb-3">
                 Strategic IT Consultancy &amp; Advisory
               </h2>
 
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
+              <p className="font-body text-[#45464e] text-xs sm:text-sm leading-relaxed mb-5">
                 Aligning core IT investment with institutional governance. We architect
                 resilient systems, audit legacy technical debt, and establish high-assurance
                 modernization trajectories that insulate organizations against structural risk.
@@ -57,7 +57,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* 3 Bullets with gold diamond */}
               <div className="space-y-3.5 mb-5 w-full">
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Technology Roadmaps
@@ -70,7 +70,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Product &amp; Vendor Evaluation
@@ -83,7 +83,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Secure System Integrations
@@ -97,8 +97,8 @@ export const ServicesShowcase: React.FC = () => {
               </div>
 
               {/* Delivery Model Callout Box */}
-              <div className="w-full bg-[#f0f6fc] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
-                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#0c192c] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+              <div className="w-full bg-[#ecf4ff] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
+                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#041533] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -114,7 +114,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* CTA Button */}
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0c192c] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 bg-[#041533] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
               >
                 <span>Request a Proposal for IT Consultancy</span>
                 <ArrowRight className="w-4 h-4" />
@@ -133,7 +133,7 @@ export const ServicesShowcase: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Content (Left) */}
             <div className="lg:col-span-6 flex flex-col items-start order-2 lg:order-1">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#caa264] mb-2">
+              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#af8c56] mb-2">
                 <span>02</span>
                 <span className="text-slate-400">•</span>
                 <span>HUMAN CAPITAL</span>
@@ -152,7 +152,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* 3 Bullets with gold diamond */}
               <div className="space-y-3.5 mb-5 w-full">
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
    
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
@@ -166,7 +166,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Executive Search
@@ -179,7 +179,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Workforce Solutions
@@ -193,8 +193,8 @@ export const ServicesShowcase: React.FC = () => {
               </div>
 
               {/* Delivery Model Callout Box */}
-              <div className="w-full bg-[#f0f6fc] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
-                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#0c192c] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+              <div className="w-full bg-[#ecf4ff] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
+                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#041533] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
@@ -213,7 +213,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* CTA Button */}
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0c192c] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 bg-[#041533] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
               >
                 <span>Request a Proposal for HR &amp; Staffing</span>
                 <ArrowRight className="w-4 h-4" />
@@ -230,7 +230,7 @@ export const ServicesShowcase: React.FC = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#0c192c]/95 text-white border border-white/10 shadow-sm">
+                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#041533]/95 text-white border border-white/10 shadow-sm">
                   PRACTICE 02 // TALENT ARCHITECTURE
                 </span>
               </div>
@@ -256,7 +256,7 @@ export const ServicesShowcase: React.FC = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#0c192c]/95 text-white border border-white/10 shadow-sm">
+                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#041533]/95 text-white border border-white/10 shadow-sm">
                   PRACTICE 03 // SYSTEMS &amp; COMMERCE
                 </span>
               </div>
@@ -264,7 +264,7 @@ export const ServicesShowcase: React.FC = () => {
 
             {/* Content (Right) */}
             <div className="lg:col-span-6 flex flex-col items-start">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#caa264] mb-2">
+              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#af8c56] mb-2">
                 <span>03</span>
                 <span className="text-slate-400">•</span>
                 <span>ENGINEERING EXCELLENCE</span>
@@ -284,7 +284,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* 3 Bullets with gold diamond */}
               <div className="space-y-3.5 mb-5 w-full">
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Magento Enterprise Development
@@ -297,7 +297,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Performance Tuning &amp; Database Optimization
@@ -310,7 +310,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       API Integrations &amp; Microservices
@@ -324,8 +324,8 @@ export const ServicesShowcase: React.FC = () => {
               </div>
 
               {/* Delivery Model Callout Box */}
-              <div className="w-full bg-[#f0f6fc] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
-                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#0c192c] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+              <div className="w-full bg-[#ecf4ff] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
+                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#041533] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                   <Terminal className="w-4 h-4" />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* CTA Button */}
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0c192c] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 bg-[#041533] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
               >
                 <span>Request a Proposal for Software Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -361,7 +361,7 @@ export const ServicesShowcase: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Content (Left) */}
             <div className="lg:col-span-6 flex flex-col items-start order-2 lg:order-1">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#caa264] mb-2">
+              <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-[#af8c56] mb-2">
                 <span>04</span>
                 <span className="text-slate-400">•</span>
                 <span>CAPABILITY BUILDING</span>
@@ -380,7 +380,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* 3 Bullets with gold diamond */}
               <div className="space-y-3.5 mb-5 w-full">
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Java Enterprise Track
@@ -393,7 +393,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Python for Business &amp; Data Automation
@@ -406,7 +406,7 @@ export const ServicesShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#caa264] text-xs font-bold shrink-0 mt-0.5">✦</span>
+                  <span className="text-[#af8c56] text-xs font-bold shrink-0 mt-0.5">✦</span>
                   <div>
                     <h3 className="font-bold text-xs sm:text-sm text-primary">
                       Fullstack Engineering
@@ -420,8 +420,8 @@ export const ServicesShowcase: React.FC = () => {
               </div>
 
               {/* Delivery Model Callout Box */}
-              <div className="w-full bg-[#f0f6fc] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
-                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#0c192c] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+              <div className="w-full bg-[#ecf4ff] border border-blue-100 rounded-none p-3.5 sm:p-4 flex items-start gap-3 mb-6">
+                <div className="w-7 h-7 rounded-none bg-blue-100/70 text-[#041533] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                   <GraduationCap className="w-4 h-4" />
                 </div>
                 <div>
@@ -440,7 +440,7 @@ export const ServicesShowcase: React.FC = () => {
               {/* CTA Button */}
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-[#0c192c] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 bg-[#041533] hover:bg-navy-900 text-white font-semibold px-5 py-3 rounded-none text-xs sm:text-sm transition-all shadow-2xs"
               >
                 <span>Request a Proposal for IT Training</span>
                 <ArrowRight className="w-4 h-4" />
@@ -457,7 +457,7 @@ export const ServicesShowcase: React.FC = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#0c192c]/95 text-white border border-white/10 shadow-sm">
+                <span className="absolute bottom-3 left-3 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-none bg-[#041533]/95 text-white border border-white/10 shadow-sm">
                   PRACTICE 04 // TALENT ELEVATION
                 </span>
               </div>

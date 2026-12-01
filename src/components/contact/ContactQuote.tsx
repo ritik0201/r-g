@@ -7,19 +7,21 @@ import { ShieldCheck } from 'lucide-react';
  */
 export const ContactQuote: React.FC = () => {
   return (
-    <div className="bg-[#f0f6fc] border border-blue-100/90 rounded-none p-5 sm:p-6 shadow-2xs relative">
-      <span className="text-3xl font-serif text-[#caa264] leading-none block mb-1.5 select-none">
+    <div className="bg-[#ecf4ff] rounded-[8px] p-[16px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] relative flex items-start gap-[12px]">
+      <span className="font-heading font-bold text-[40px] leading-[40px] tracking-[-0.6px] text-[#e8c086] shrink-0 select-none">
         &ldquo;
       </span>
-      <p className="font-heading italic text-slate-800 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-        Every enterprise transformation begins with an honest diagnostic inquiry. We
-        prioritize clarity over formality.
-      </p>
-      <div className="flex items-center justify-between text-xs pt-3 border-t border-blue-200/60 text-slate-500">
-        <span className="font-mono font-bold tracking-wider text-[10px] sm:text-[11px] uppercase text-slate-600">
-          — ADVISORY COMMITTEE, R&amp;G THANE
-        </span>
-        <ShieldCheck className="w-4 h-4 text-[#caa264] shrink-0" />
+      <div className="flex-1 min-w-0">
+        <p className="font-heading italic font-normal text-[17px] leading-[27.63px] text-[#041533] mb-[12px]">
+          Every enterprise transformation begins with an honest diagnostic inquiry. We
+          prioritize clarity over formality.
+        </p>
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e]">
+            — ADVISORY COMMITTEE, R&amp;G THANE
+          </span>
+          <ShieldCheck className="w-4 h-4 text-[#af8c56] shrink-0" />
+        </div>
       </div>
     </div>
   );

@@ -8,41 +8,41 @@ import { Container } from '@/components/common/Container';
  */
 export const ContactMetricsStrip: React.FC = () => {
   return (
-    <section className="bg-white border-t border-slate-200/90 py-7 sm:py-9">
+    <section className="bg-white border-t border-[#dee9f6] py-7 sm:py-9">
       <Container>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
           <div>
-            <span className="block text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#caa264] mb-1">
+            <span className="block font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] mb-1">
               JURISDICTION
             </span>
-            <p className="font-heading font-bold text-xs sm:text-sm md:text-base text-slate-900">
+            <p className="font-heading font-bold text-xs sm:text-sm md:text-[15px] text-[#041533] text-left">
               Maharashtra &amp; Pan-India
             </p>
           </div>
 
           <div>
-            <span className="block text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#caa264] mb-1">
+            <span className="block font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] mb-1">
               AVG SLA
             </span>
-            <p className="font-heading font-bold text-xs sm:text-sm md:text-base text-slate-900">
+            <p className="font-heading font-bold text-xs sm:text-sm md:text-[15px] text-[#041533] text-left">
               &lt; 1 Business Day
             </p>
           </div>
 
           <div>
-            <span className="block text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#caa264] mb-1">
+            <span className="block font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] mb-1">
               PRIVACY STANDARD
             </span>
-            <p className="font-heading font-bold text-xs sm:text-sm md:text-base text-slate-900">
+            <p className="font-heading font-bold text-xs sm:text-sm md:text-[15px] text-[#041533] text-left">
               Strict Institutional NDA
             </p>
           </div>
 
           <div>
-            <span className="block text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#caa264] mb-1">
+            <span className="block font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] mb-1">
               EXECUTIVE DESK
             </span>
-            <p className="font-heading font-bold text-xs sm:text-sm md:text-base text-slate-900">
+            <p className="font-heading font-bold text-xs sm:text-sm md:text-[15px] text-[#041533] text-left">
               Lodha iThink, Thane (W)
             </p>
           </div>

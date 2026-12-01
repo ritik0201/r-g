@@ -9,36 +9,34 @@ import { Container } from '@/components/common/Container';
  */
 export const ContactHero: React.FC = () => {
   return (
-    <section className="bg-[#f4f7fb] border-b border-slate-200/80 py-12 sm:py-16 md:py-20">
+    <section className="py-[40px] lg:py-[48px] bg-[#ecf4ff] border-b border-[#dee9f6]">
       <Container>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="w-5 h-0.5 bg-[#caa264]" />
-              <span className="text-xs font-mono font-bold tracking-widest text-[#caa264] uppercase">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px] pb-[24px]">
+          <div className="max-w-[672px]">
+            <div className="flex items-center gap-[12px] pb-[8px]">
+              <span className="w-[24px] h-[2px] bg-[#e8c086]" />
+              <span className="font-body font-semibold text-[12px] leading-[16px] tracking-[1.2px] uppercase text-[#af8c56]">
                 GET IN TOUCH
               </span>
             </div>
-            <h1 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-primary tracking-tight leading-[1.15] mb-3">
+            <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533] mb-[12px]">
               Start a Conversation with Our Advisory Team
             </h1>
-            <p className="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl">
+            <p className="font-body font-normal text-[#45464e] text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[30px]">
               Whether exploring a technology roadmap, talent acquisition mandate, or
               corporate training, we are here to assist.
             </p>
           </div>
 
-          {/* SLA Assurance Pill Card matching Figma */}
+          {/* SLA Assurance Card */}
           <div className="shrink-0 self-start lg:self-end">
-            <div className="bg-white rounded-none border border-slate-200/90 shadow-2xs px-4 py-2.5 sm:px-5 sm:py-3.5 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-none bg-amber-50/80 border border-amber-200/60 text-[#caa264] flex items-center justify-center shrink-0">
-                <Clock className="w-4 h-4" />
-              </div>
+            <div className="bg-white rounded-[4px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] px-[16px] py-[12px] flex items-center gap-[12px]">
+              <Clock className="w-[17px] h-[17px] text-[#af8c56] shrink-0" />
               <div>
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                <span className="block font-body font-semibold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e]">
                   SLA ASSURANCE
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-slate-800">
+                <span className="font-body font-bold text-[13px] leading-[20px] text-[#041533]">
                   We usually respond within one business day.
                 </span>
               </div>

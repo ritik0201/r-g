@@ -14,7 +14,7 @@ import {
  */
 export const TrainingPage: React.FC = () => {
   return (
-    <div className="pt-20 sm:pt-24 bg-white">
+    <div className="pt-[72px] sm:pt-[80px] bg-white">
       {/* 1. Page Hero */}
       <TrainingHero />
 

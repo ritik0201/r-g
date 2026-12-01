@@ -16,12 +16,12 @@ import {
  */
 export const ContactPage: React.FC = () => {
   return (
-    <div className="pt-20 sm:pt-24 bg-white text-slate-800">
+    <div className="pt-[72px] sm:pt-[80px] bg-white text-[#121d26]">
       {/* 1. Header Section */}
       <ContactHero />
 
       {/* 2. Main Content Grid */}
-      <section className="py-10 sm:py-16 bg-[#f4f7fb]">
+      <section className="py-[40px] bg-[#f7f9ff]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
             {/* Left: Advisory Inquiry Form (7 cols) */}

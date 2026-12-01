@@ -7,27 +7,27 @@ import { Building2, Phone, Mail, MapPin } from 'lucide-react';
  */
 export const ContactOfficeInfo: React.FC = () => {
   return (
-    <div className="bg-white rounded-none border border-slate-200/90 p-6 sm:p-7 shadow-2xs space-y-5">
+    <div className="bg-white rounded-[8px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] p-[24px] space-y-[16px]">
       <div>
-        <span className="text-[11px] font-mono font-bold tracking-widest text-[#caa264] uppercase block mb-1">
+        <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#af8c56] block mb-[7.5px]">
           HEADQUARTERS
         </span>
-        <h3 className="font-heading font-bold text-lg sm:text-xl text-primary">
+        <h3 className="font-body font-semibold text-[20px] leading-[28px] text-[#041533]">
           Thane Executive Office
         </h3>
       </div>
 
-      <div className="space-y-4 pt-1">
+      <div className="space-y-[16px]">
         {/* Address */}
-        <div className="flex items-start gap-3.5">
-          <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100/80 text-sky-800 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-            <Building2 className="w-4 h-4" />
+        <div className="flex items-start gap-[12px]">
+          <div className="size-[32px] rounded-[12px] bg-[#ecf4ff] text-[#041533] flex items-center justify-center shrink-0 mt-[2px]">
+            <Building2 className="w-[15px] h-[15px]" />
           </div>
           <div>
-            <h4 className="font-semibold text-xs sm:text-sm text-slate-900">
+            <h4 className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.72px] text-[#041533]">
               Physical Address
             </h4>
-            <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+            <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mt-0.5">
               R&amp;G Consultancy Services
               <br />
               Suite 402, Corporate Heights / Lodha iThink Techno Campus,
@@ -38,54 +38,54 @@ export const ContactOfficeInfo: React.FC = () => {
         </div>
 
         {/* Phone */}
-        <div className="flex items-start gap-3.5">
-          <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100/80 text-sky-800 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-            <Phone className="w-4 h-4" />
+        <div className="flex items-start gap-[12px]">
+          <div className="size-[32px] rounded-[12px] bg-[#ecf4ff] text-[#041533] flex items-center justify-center shrink-0 mt-[2px]">
+            <Phone className="w-[14px] h-[14px]" />
           </div>
           <div>
-            <h4 className="font-semibold text-xs sm:text-sm text-slate-900">
+            <h4 className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.72px] text-[#041533]">
               Phone Advisory Desk
             </h4>
-            <p className="text-xs text-slate-700 mt-0.5 font-medium font-mono">
+            <p className="font-body text-[13px] leading-[20px] text-[#45464e] mt-0.5 text-left">
               <a
                 href="tel:+912225804100"
-                className="hover:text-primary transition-colors"
+                className="hover:text-[#041533] transition-colors"
               >
                 +91 (022) 2580 4100
               </a>{' '}
               /{' '}
               <a
                 href="tel:+919820034812"
-                className="hover:text-primary transition-colors"
+                className="hover:text-[#041533] transition-colors"
               >
                 +91 98200 34812
               </a>
             </p>
-            <span className="text-[11px] text-slate-500 block mt-0.5 font-sans">
+            <span className="font-body font-medium text-[11px] leading-[14px] tracking-[0.88px] text-[#45464e] block mt-0.5">
               Mon – Fri • 9:30 AM – 6:30 PM IST
             </span>
           </div>
         </div>
 
         {/* Email */}
-        <div className="flex items-start gap-3.5">
-          <div className="w-8 h-8 rounded-none bg-sky-50 border border-sky-100/80 text-sky-800 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-            <Mail className="w-4 h-4" />
+        <div className="flex items-start gap-[12px]">
+          <div className="size-[32px] rounded-[12px] bg-[#ecf4ff] text-[#041533] flex items-center justify-center shrink-0 mt-[2px]">
+            <Mail className="w-[15px] h-[15px]" />
           </div>
           <div>
-            <h4 className="font-semibold text-xs sm:text-sm text-slate-900">
+            <h4 className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.72px] text-[#041533]">
               Direct Routing Channels
             </h4>
-            <div className="text-xs space-y-0.5 mt-0.5">
+            <div className="font-body text-[13px] leading-[20px] space-y-[4px] mt-0.5">
               <a
                 href="mailto:contact@rgconsultancy.in"
-                className="block text-primary hover:text-[#caa264] font-medium transition-colors"
+                className="block text-[#306576] underline decoration-[#306576]/30 hover:text-[#041533] transition-colors"
               >
                 contact@rgconsultancy.in
               </a>
               <a
                 href="mailto:sanjay@rgconsultancy.in"
-                className="block text-primary hover:text-[#caa264] font-medium transition-colors"
+                className="block text-[#306576] underline decoration-[#306576]/30 hover:text-[#041533] transition-colors"
               >
                 sanjay@rgconsultancy.in
               </a>

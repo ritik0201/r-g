@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Radio, Users, Laptop, GraduationCap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 
 const practiceList = [
   {
-    icon: Radio,
+    iconSrc: '/images/icon-figma-it.svg',
     badge: 'ADVISORY 01',
     title: 'IT Consultancy',
     description:
@@ -14,7 +14,7 @@ const practiceList = [
     href: '/services#it-consultancy',
   },
   {
-    icon: Users,
+    iconSrc: '/images/icon-figma-hr.svg',
     badge: 'ADVISORY 02',
     title: 'HR & Staffing',
     description:
@@ -23,7 +23,7 @@ const practiceList = [
     href: '/services#hr-staffing',
   },
   {
-    icon: Laptop,
+    iconSrc: '/images/icon-figma-software.svg',
     badge: 'ADVISORY 03',
     title: 'Software Projects',
     description:
@@ -32,7 +32,7 @@ const practiceList = [
     href: '/services#software-projects',
   },
   {
-    icon: GraduationCap,
+    iconSrc: '/images/icon-figma-training.svg',
     badge: 'ADVISORY 04',
     title: 'Corporate IT Training',
     description:
@@ -44,11 +44,7 @@ const practiceList = [
 
 /**
  * Enterprise Practice Areas Section:
- * Matches Figma node 3:4449 exactly:
- * - Overline: Plus Jakarta Sans SemiBold 11px #af8c56 "CORE CAPABILITIES"
- * - Heading: Merriweather Bold 40px tracking-[-1px] #041533 "Enterprise Practice Areas"
- * - Cards: #ecf4ff rounded-[4px] p-[24px], 48px white icon box, #041533 Merriweather title,
- *   #45464e 13px body, and #306576 "Explore Practice ->" link.
+ * Matches Figma node 3:4449 with the exact exported Figma SVG icons.
  */
 export const HomePillars: React.FC = () => {
   return (
@@ -77,49 +73,45 @@ export const HomePillars: React.FC = () => {
 
         {/* 4-Column Practice Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-          {practiceList.map((practice) => {
-            const Icon = practice.icon;
-
-            return (
-              <div
-                key={practice.title}
-                className="bg-[#ecf4ff] rounded-[4px] p-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] hover:drop-shadow-md flex flex-col justify-between transition-all group"
-              >
-                <div>
-                  {/* 48x48 White Icon Box */}
-                  <div className="bg-white size-[48px] rounded-[2px] flex items-center justify-center mb-[16px] text-[#af8c56]">
-                    <Icon className="w-[22px] h-[22px]" />
-                  </div>
-
-                  {/* Advisory Tag */}
-                  <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] block mb-[6px]">
-                    {practice.badge}
-                  </span>
-
-                  {/* Card Heading */}
-                  <h3 className="font-heading font-bold text-[22px] leading-[32px] text-[#041533] mb-[8px]">
-                    {practice.title}
-                  </h3>
-
-                  {/* Body Description */}
-                  <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[24px]">
-                    {practice.description}
-                  </p>
+          {practiceList.map((practice) => (
+            <div
+              key={practice.title}
+              className="bg-[#ecf4ff] rounded-[4px] p-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] hover:drop-shadow-md flex flex-col justify-between transition-all group"
+            >
+              <div>
+                {/* 48x48 White Icon Box with exact Figma SVG */}
+                <div className="bg-white size-[48px] rounded-[2px] flex items-center justify-center mb-[16px]">
+                  <img src={practice.iconSrc} alt="" aria-hidden="true" />
                 </div>
 
-                {/* Explore Practice Link */}
-                <div className="pt-[16px]">
-                  <Link
-                    to={practice.href}
-                    className="inline-flex items-center gap-[8px] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] text-[#306576] hover:text-[#041533] transition-colors"
-                  >
-                    <span>{practice.linkText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
+                {/* Advisory Tag */}
+                <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] block mb-[6px]">
+                  {practice.badge}
+                </span>
+
+                {/* Card Heading */}
+                <h3 className="font-heading font-bold text-[22px] leading-[32px] text-[#041533] mb-[8px]">
+                  {practice.title}
+                </h3>
+
+                {/* Body Description */}
+                <p className="font-body font-normal text-[13px] leading-[21.13px] text-[#45464e] mb-[24px]">
+                  {practice.description}
+                </p>
               </div>
-            );
-          })}
+
+              {/* Explore Practice Link */}
+              <div className="pt-[16px]">
+                <Link
+                  to={practice.href}
+                  className="inline-flex items-center gap-[8px] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] text-[#306576] hover:text-[#041533] transition-colors"
+                >
+                  <span>{practice.linkText}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Clock, Building2, CheckCircle2, Users, Lock, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Clock, Building2, CheckCircle2, Users, Lock, ArrowRight, Award } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 
 /**
@@ -83,9 +83,12 @@ export const TrainingDiagnosticForm: React.FC = () => {
             </div>
 
             <div className="mt-[28px] p-[16px] rounded-[4px] bg-[#041533]/50 border border-white/10 text-[12px] leading-[18px] text-[#d8e4f1]">
-              <span className="text-[10px] font-body uppercase tracking-[0.88px] text-[#e8c086] font-bold block mb-1">
-                ALLIANCE GUARANTEE
-              </span>
+              <div className="flex items-center gap-[6px] mb-1">
+                <Award className="w-3.5 h-3.5 text-[#e8c086] shrink-0" />
+                <span className="text-[10px] font-body uppercase tracking-[0.88px] text-[#e8c086] font-bold">
+                  ALLIANCE GUARANTEE
+                </span>
+              </div>
               Technical programs co-certified by Mikado Solutions, ensuring rigorous
               industry-standard testing and compliance.
             </div>
@@ -287,8 +290,8 @@ export const TrainingDiagnosticForm: React.FC = () => {
                 </button>
 
                 {/* Subtext */}
-                <p className="text-xs text-slate-500 text-center flex items-center justify-center gap-1.5 pt-1">
-                  <Lock className="w-3.5 h-3.5 text-slate-400" />
+                <p className="text-xs text-[#45464e] text-center flex items-center justify-center gap-1.5 pt-1">
+                  <Lock className="w-3.5 h-3.5 text-[#af8c56] shrink-0" />
                   <span>All discussions and candidate rosters covered by strict mutual Non-Disclosure Agreement.</span>
                 </p>
               </form>

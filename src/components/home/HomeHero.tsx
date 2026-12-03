@@ -19,7 +19,7 @@ export const HomeHero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full pt-[96px] pb-[40px] sm:pt-[108px] sm:pb-[48px] lg:pt-[120px] lg:pb-[48px] bg-gradient-to-b from-[#f4f8ff] via-white to-white overflow-hidden"
+      className="relative w-full pt-[96px] pb-[40px] sm:pt-[108px] sm:pb-[48px] lg:pt-[120px] lg:pb-[48px] bg-gradient-to-b from-[#eef5ff] to-[#f7f9ff] overflow-hidden"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[24px] items-center">
@@ -121,7 +121,7 @@ export const HomeHero: React.FC = () => {
           >
             <div className="relative w-full rounded-[4px] overflow-hidden bg-[#e4effc] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] h-[420px] sm:h-[500px] lg:h-[599px]">
               <img
-                src="/images/hero-meeting.jpg"
+                src="/images/hero-boardroom-clean.png"
                 alt="R&G Strategic Executive Consulting Meeting"
                 className="w-full h-full object-cover object-center"
                 loading="eager"
@@ -131,9 +131,13 @@ export const HomeHero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#041533]/80 via-[#041533]/20 to-transparent pointer-events-none" />
 
               {/* Floating Editorial Tag */}
-              {/* <div className="absolute bottom-[24px] left-[24px] right-[24px] backdrop-blur-[12px] bg-white/95 p-[16px] rounded-[2px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] flex items-center gap-[12px]">
-                <div className="bg-[#1b2a49] size-[40px] rounded-[2px] flex items-center justify-center shrink-0 text-[#e8c086]">
-                  <Building2 className="w-[18px] h-[18px]" />
+              <div className="absolute bottom-[24px] left-[24px] right-[24px] z-10 backdrop-blur-[12px] bg-white/95 p-[16px] rounded-[2px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] flex items-center gap-[12px]">
+                <div className="bg-[#1b2a49] size-[40px] rounded-[2px] flex items-center justify-center shrink-0">
+                  <img
+                    src="/images/icon-figma-rigor.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
                 </div>
                 <div className="min-w-0">
                   <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e] block">
@@ -143,7 +147,7 @@ export const HomeHero: React.FC = () => {
                     Bespoke interventions engineered for enterprise scale.
                   </p>
                 </div>
-              </div> */}
+              </div>
             </div>
           </motion.div>
         </div>

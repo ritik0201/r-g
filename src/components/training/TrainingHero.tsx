@@ -1,10 +1,10 @@
 import React from 'react';
-import { Award, Building2, Laptop, GraduationCap, Sliders } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 
 /**
  * Training Hero Component:
- * Header with accredited delivery framework card and 4 feature pills matching exact Figma design.
+ * Header with accredited delivery framework card and 4 Figma custom icon pills (#041533).
  */
 export const TrainingHero: React.FC = () => {
   return (
@@ -40,11 +40,11 @@ export const TrainingHero: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Key Highlights Strip */}
+        {/* 4 Key Highlights Strip with exact Figma #041533 SVG Icons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px] pt-[24px]">
           <div className="p-[16px] rounded-[2px] bg-[#ecf4ff] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-start gap-[16px]">
-            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] text-[#af8c56] flex items-center justify-center shrink-0">
-              <Building2 className="w-[18px] h-[18px]" />
+            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center shrink-0">
+              <img src="/images/icon-figma-onsite.svg" alt="" aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] text-[#041533]">
@@ -57,8 +57,8 @@ export const TrainingHero: React.FC = () => {
           </div>
 
           <div className="p-[16px] rounded-[2px] bg-[#ecf4ff] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-start gap-[16px]">
-            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] text-[#af8c56] flex items-center justify-center shrink-0">
-              <Laptop className="w-[18px] h-[18px]" />
+            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center shrink-0">
+              <img src="/images/icon-figma-project.svg" alt="" aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] text-[#041533]">
@@ -71,8 +71,8 @@ export const TrainingHero: React.FC = () => {
           </div>
 
           <div className="p-[16px] rounded-[2px] bg-[#ecf4ff] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-start gap-[16px]">
-            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] text-[#af8c56] flex items-center justify-center shrink-0">
-              <GraduationCap className="w-[18px] h-[18px]" />
+            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center shrink-0">
+              <img src="/images/icon-figma-mentors.svg" alt="" aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] text-[#041533]">
@@ -85,8 +85,8 @@ export const TrainingHero: React.FC = () => {
           </div>
 
           <div className="p-[16px] rounded-[2px] bg-[#ecf4ff] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-start gap-[16px]">
-            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] text-[#af8c56] flex items-center justify-center shrink-0">
-              <Sliders className="w-[18px] h-[18px]" />
+            <div className="size-[40px] rounded-[2px] bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center shrink-0">
+              <img src="/images/icon-figma-custom.svg" alt="" aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] text-[#041533]">

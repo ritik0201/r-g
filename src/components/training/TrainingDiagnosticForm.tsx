@@ -1,6 +1,31 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Clock, Building2, CheckCircle2, Users, Lock, ArrowRight, Award } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { Container } from '@/components/common/Container';
+
+interface RadioOptionProps {
+  label: string;
+  selected: boolean;
+  onSelect: () => void;
+}
+
+const RadioOption: React.FC<RadioOptionProps> = ({ label, selected, onSelect }) => (
+  <button
+    type="button"
+    role="radio"
+    aria-checked={selected}
+    onClick={onSelect}
+    className="bg-[#ecf4ff] hover:bg-[#e1edfd] text-[#121d26] rounded-[2px] p-[12px] text-[13px] leading-[20px] font-body font-medium text-left flex items-center gap-[8px] transition-colors cursor-pointer"
+  >
+    <span
+      className={`size-[13px] shrink-0 rounded-full bg-white border flex items-center justify-center ${
+        selected ? 'border-[#0075ff]' : 'border-[#767676]'
+      }`}
+    >
+      {selected && <span className="size-[7.5px] rounded-full bg-[#0075ff]" />}
+    </span>
+    <span>{label}</span>
+  </button>
+);
 
 /**
  * Technical Training Diagnostic Form Component:
@@ -32,10 +57,15 @@ export const TrainingDiagnosticForm: React.FC = () => {
       <Container>
         <div className="border border-[#dee9f6] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] bg-white rounded-[4px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Navy Column (5 cols) matching Figma */}
-          <div className="lg:col-span-5 bg-[#1b2a49] text-white p-6 sm:p-8 lg:p-[40px] flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#041533] text-white p-6 sm:p-8 lg:p-[40px] flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-[6px] px-[10px] py-[4px] bg-[#041533]/40 rounded-[2px] text-[11px] font-body font-semibold uppercase tracking-[1.1px] text-[#e8c086] mb-[16px]">
-                <Users className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-[8px] px-[12px] py-[4px] bg-[#1b2a49] rounded-[2px] text-[11px] font-body font-semibold uppercase tracking-[1.1px] text-[#e8c086] mb-[16px]">
+                <img
+                  src="/images/icon-figma-diag-users.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-[16px] h-[8px] shrink-0"
+                />
                 <span>CORPORATE ENQUIRIES</span>
               </div>
               <h3 className="font-heading font-bold text-2xl sm:text-[26px] leading-snug text-white mb-[12px]">
@@ -49,7 +79,12 @@ export const TrainingDiagnosticForm: React.FC = () => {
 
               <div className="space-y-[16px] pt-[16px] border-t border-white/10 text-xs">
                 <div className="flex items-start gap-[12px]">
-                  <ShieldCheck className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
+                  <img
+                    src="/images/icon-figma-diag-consult.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[18.333px] h-[19.5px] shrink-0 mt-0.5"
+                  />
                   <div>
                     <h4 className="font-body font-bold text-[13px] text-white">
                       Direct Practice Consultation
@@ -61,7 +96,12 @@ export const TrainingDiagnosticForm: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-[12px]">
-                  <Clock className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
+                  <img
+                    src="/images/icon-figma-diag-turnaround.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[15px] h-[19.5px] shrink-0 mt-0.5"
+                  />
                   <div>
                     <h4 className="font-body font-bold text-[13px] text-white">1-Business-Day Turnaround</h4>
                     <p className="font-body text-[12px] text-[#8392b6] mt-0.5 leading-snug">
@@ -71,7 +111,12 @@ export const TrainingDiagnosticForm: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-[12px]">
-                  <Building2 className="w-4 h-4 text-[#e8c086] shrink-0 mt-0.5" />
+                  <img
+                    src="/images/icon-figma-diag-campus.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[15px] h-[17px] shrink-0 mt-0.5"
+                  />
                   <div>
                     <h4 className="font-body font-bold text-[13px] text-white">Campus or In-House</h4>
                     <p className="font-body text-[12px] text-[#8392b6] mt-0.5 leading-snug">
@@ -82,9 +127,14 @@ export const TrainingDiagnosticForm: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-[28px] p-[16px] rounded-[4px] bg-[#041533]/50 border border-white/10 text-[12px] leading-[18px] text-[#d8e4f1]">
-              <div className="flex items-center gap-[6px] mb-1">
-                <Award className="w-3.5 h-3.5 text-[#e8c086] shrink-0" />
+            <div className="mt-[28px] p-[16px] rounded-[4px] bg-[#1b2a49]/60 border border-white/10 text-[12px] leading-[18px] text-[#d8e4f1]">
+              <div className="flex items-center gap-[8px] mb-1">
+                <img
+                  src="/images/icon-figma-diag-guarantee.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-[16.507px] h-[15px] shrink-0"
+                />
                 <span className="text-[10px] font-body uppercase tracking-[0.88px] text-[#e8c086] font-bold">
                   ALLIANCE GUARANTEE
                 </span>
@@ -194,36 +244,19 @@ export const TrainingDiagnosticForm: React.FC = () => {
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Approximate Team Size <span className="text-[#caa264]">*</span>
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div role="radiogroup" aria-label="Approximate Team Size" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
                       '5 - 10 engineers',
                       '11 - 25 engineers',
                       '25 - 50 engineers',
                       '50+ (Enterprise)',
                     ].map((size) => (
-                      <button
+                      <RadioOption
                         key={size}
-                        type="button"
-                        onClick={() => setTeamSize(size)}
-                        className={`py-2.5 px-2 text-[11px] font-semibold border rounded-none text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                          teamSize === size
-                            ? 'bg-sky-50 text-primary border-primary font-bold shadow-2xs'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full border flex items-center justify-center ${
-                            teamSize === size
-                              ? 'border-primary bg-primary'
-                              : 'border-slate-300 bg-white'
-                          }`}
-                        >
-                          {teamSize === size && (
-                            <span className="w-1 h-1 rounded-full bg-white" />
-                          )}
-                        </span>
-                        <span>{size}</span>
-                      </button>
+                        label={size}
+                        selected={teamSize === size}
+                        onSelect={() => setTeamSize(size)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -233,35 +266,18 @@ export const TrainingDiagnosticForm: React.FC = () => {
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Delivery Format <span className="text-[#caa264]">*</span>
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div role="radiogroup" aria-label="Delivery Format" className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {[
                       'On-site Thane/Mumbai',
                       'Live Virtual Sessions',
                       'Hybrid Cohort',
                     ].map((format) => (
-                      <button
+                      <RadioOption
                         key={format}
-                        type="button"
-                        onClick={() => setDeliveryFormat(format)}
-                        className={`py-2.5 px-3 text-[11px] font-semibold border rounded-none text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                          deliveryFormat === format
-                            ? 'bg-sky-50 text-primary border-primary font-bold shadow-2xs'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full border flex items-center justify-center ${
-                            deliveryFormat === format
-                              ? 'border-primary bg-primary'
-                              : 'border-slate-300 bg-white'
-                          }`}
-                        >
-                          {deliveryFormat === format && (
-                            <span className="w-1 h-1 rounded-full bg-white" />
-                          )}
-                        </span>
-                        <span>{format}</span>
-                      </button>
+                        label={format}
+                        selected={deliveryFormat === format}
+                        onSelect={() => setDeliveryFormat(format)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -286,12 +302,22 @@ export const TrainingDiagnosticForm: React.FC = () => {
                   className="w-full py-[14px] rounded-[4px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] font-body font-bold text-[14px] leading-[20px] tracking-[0.56px] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Submit Corporate Enquiry</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                  <img
+                    src="/images/icon-figma-diag-arrow.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[13.333px] h-[13.333px] shrink-0 ml-1"
+                  />
                 </button>
 
                 {/* Subtext */}
-                <p className="text-xs text-[#45464e] text-center flex items-center justify-center gap-1.5 pt-1">
-                  <Lock className="w-3.5 h-3.5 text-[#af8c56] shrink-0" />
+                <p className="text-xs text-[#45464e] text-center flex items-center justify-center gap-2 pt-1">
+                  <img
+                    src="/images/icon-figma-diag-lock.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[10.667px] h-[14px] shrink-0"
+                  />
                   <span>All discussions and candidate rosters covered by strict mutual Non-Disclosure Agreement.</span>
                 </p>
               </form>

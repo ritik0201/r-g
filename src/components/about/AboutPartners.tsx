@@ -1,7 +1,5 @@
 import React from 'react';
-import { Globe2, Cloud, Terminal } from 'lucide-react';
 import { Container } from '@/components/common/Container';
-import { Card } from '@/components/common/Card';
 
 const partnerDetails = [
   {
@@ -9,7 +7,8 @@ const partnerDetails = [
     name: 'Talent Corner',
     subname: 'HR Services Pvt. Ltd.',
     badge: '20+ Yrs',
-    icon: Globe2,
+    icon: '/images/icon-figma-abt-globe.svg',
+    iconSizeClass: 'size-[15px]',
     domainTitle: 'Pan-India Executive Reach',
     description:
       'Specialized technology and C-Suite executive search with deep candidate pipelines across Maharashtra and primary Indian metro corridors. High-speed, high-fit leadership staffing.',
@@ -25,7 +24,8 @@ const partnerDetails = [
     name: 'Simplified IT',
     subname: 'Solutions Enterprise',
     badge: 'Cloud Tier-1',
-    icon: Cloud,
+    icon: '/images/icon-figma-abt-cloud.svg',
+    iconSizeClass: 'w-[15px] h-[12px]',
     domainTitle: 'Hybrid Cloud & Resiliency',
     description:
       'Mission-critical enterprise infrastructure architectures, automated disaster recovery frameworks, and zero-downtime database and hosting environments for scale operations.',
@@ -41,7 +41,8 @@ const partnerDetails = [
     name: 'Mikado Solutions',
     subname: 'Technical Labs',
     badge: 'Authorized Lab',
-    icon: Terminal,
+    icon: '/images/icon-figma-abt-grad.svg',
+    iconSizeClass: 'w-[16.5px] h-[13.5px]',
     domainTitle: 'Corporate Skill Sandboxes',
     description:
       'Corporate training academies delivering certified practitioner instructors, realistic production-code sandboxes, and modern software engineering toolchain mastery.',
@@ -56,94 +57,107 @@ const partnerDetails = [
 
 /**
  * About Strategic Partners Component:
- * In-depth cards for Talent Corner, Simplified IT, and Mikado Solutions matching exact Figma layout.
+ * In-depth cards for Talent Corner, Simplified IT, and Mikado Solutions matching exact Figma design.
  */
 export const AboutPartners: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-[#f8fafc]/80 border-t border-slate-200/80">
+    <section className="py-[40px] bg-[#ecf4ff]">
       <Container>
-        {/* 2-Column Header matching Figma */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-10 sm:mb-14">
-          <div className="lg:col-span-7">
-            <span className="eyebrow text-xs font-bold text-accent tracking-widest uppercase font-mono mb-2 block">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[24px] mb-[40px]">
+          <div>
+            <span className="font-body font-bold text-[11px] leading-[14px] tracking-[1.1px] uppercase text-[#306576] mb-[4px] block">
               OUR ALLIANCE NETWORK
             </span>
-            <h2 className="heading-section text-primary text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[40px] lg:leading-[52px] tracking-[-1px] text-[#041533]">
               Strategic Delivery Partners
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed">
+          <div className="max-w-[448px]">
+            <p className="font-body font-normal text-[15px] leading-[24px] text-[#45464e]">
               Pre-integrated capabilities with market-tested leaders, ensuring seamless
               execution without vendor friction.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {partnerDetails.map((partner) => {
-            const Icon = partner.icon;
-
-            return (
-              <Card
-                key={partner.name}
-                className="p-5 sm:p-7 bg-white border border-slate-200/90 rounded-none shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full"
-              >
-                <div>
-                  {/* Header Row: Monogram, Name & Subname, Top-right Badge */}
-                  <div className="flex items-start justify-between gap-3 mb-5">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 rounded-none bg-slate-100 text-primary font-mono font-bold text-xs flex items-center justify-center border border-slate-200 shrink-0">
-                        {partner.monogram}
-                      </span>
-                      <div>
-                        <h3 className="font-heading font-bold text-base text-primary leading-tight">
-                          {partner.name}
-                        </h3>
-                        <span className="text-[11px] text-slate-500 block leading-tight">
-                          {partner.subname}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200/60 px-2 py-0.5 rounded-none shrink-0">
-                      {partner.badge}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
+          {partnerDetails.map((partner) => (
+            <div
+              key={partner.name}
+              className="p-[24px] bg-white rounded-[8px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between h-full"
+            >
+              <div>
+                {/* Header Row: Monogram, Name & Subname, Top-right Badge */}
+                <div className="flex items-center justify-between gap-3 pb-[16px] border-b border-[#d8e4f1] mb-[12px]">
+                  <div className="flex items-center gap-[8px]">
+                    <span
+                      className="size-[40px] rounded-[4px] bg-[#e4effc] text-[#041533] font-bold text-[15px] leading-[24px] flex items-center justify-center shrink-0"
+                      style={{ fontFamily: 'var(--font-serif-accent)' }}
+                    >
+                      {partner.monogram}
                     </span>
+                    <div>
+                      <h3 className="font-body font-bold text-[17px] leading-[24px] text-[#041533]">
+                        {partner.name}
+                      </h3>
+                      <span className="font-body font-medium text-[11px] leading-[14px] tracking-[0.88px] text-[#45464e] block">
+                        {partner.subname}
+                      </span>
+                    </div>
                   </div>
-
-                  {/* Domain Subhead with Icon */}
-                  <div className="flex items-center gap-2 mb-2 text-xs font-bold text-primary font-heading">
-                    <Icon className="w-3.5 h-3.5 text-accent shrink-0" />
-                    <span>{partner.domainTitle}</span>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-slate-600 text-xs leading-relaxed mb-4">
-                    {partner.description}
-                  </p>
-
-                  {/* 3 Bullets */}
-                  <ul className="space-y-1.5 text-xs text-slate-600 mb-6">
-                    {partner.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-none bg-accent shrink-0" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Bottom Domain Pill */}
-                <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-slate-400 font-bold tracking-wider uppercase text-[9px]">
-                    ALLIANCE DOMAIN
-                  </span>
-                  <span className="font-semibold text-primary">
-                    {partner.domainType}
+                  <span className="font-body font-medium text-[11px] leading-[14px] tracking-[0.88px] text-[#306576] bg-[#dee9f6] px-[8px] py-[4px] rounded-[2px] shrink-0">
+                    {partner.badge}
                   </span>
                 </div>
-              </Card>
-            );
-          })}
+
+                {/* Domain Subhead with Exact Figma Icon */}
+                <div className="flex items-center gap-[8px] mb-[8px]">
+                  <img
+                    src={partner.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className={`${partner.iconSizeClass} shrink-0`}
+                  />
+                  <span className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.72px] text-[#041533]">
+                    {partner.domainTitle}
+                  </span>
+                </div>
+
+                {/* Description */}
+                <p className="font-body font-normal text-[15px] leading-[24.38px] text-[#45464e] mb-[14px]">
+                  {partner.description}
+                </p>
+
+                {/* 3 Bullets with Figma Gold Diamond SVG */}
+                <ul className="space-y-[6px]">
+                  {partner.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-center gap-[8px] font-body font-normal text-[13px] leading-[20px] text-[#45464e]"
+                    >
+                      <img
+                        src="/images/icon-figma-abt-diamond.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="w-[6.838px] h-[7.592px] shrink-0"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Bottom Domain Pill */}
+              <div className="mt-[24px] bg-[#ecf4ff] rounded-[4px] p-[8px] flex items-center justify-between gap-2">
+                <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.88px] uppercase text-[#306576]">
+                  ALLIANCE DOMAIN
+                </span>
+                <span className="font-body font-semibold text-[13px] leading-[20px] text-[#041533] text-right">
+                  {partner.domainType}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

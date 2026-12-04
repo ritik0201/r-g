@@ -15,8 +15,10 @@ export const ServicesHero: React.FC = () => {
   ];
 
   return (
-    <section className="py-[40px] lg:py-[48px] bg-[#ecf4ff] relative overflow-hidden">
-      <Container>
+    <section className="py-[40px] lg:py-[40px] bg-[#ecf4ff] relative overflow-hidden">
+      <div className="pointer-events-none absolute bg-[rgba(179,232,251,0.2)] blur-[64px] right-[-80px] rounded-[12px] size-[384px] top-[-80px]" />
+      <div className="pointer-events-none absolute bg-[rgba(216,228,241,0.4)] blur-[64px] bottom-[-127.5px] h-[320px] left-[33.33%] right-[41.67%] rounded-[12px]" />
+      <Container className="relative z-10">
         <div className="max-w-[768px]">
           <div className="inline-flex items-center gap-[8px] px-[12px] py-[4px] bg-[#d8e4f1] rounded-[2px] mb-[16px]">
             <span className="size-[6px] rounded-full bg-[#af8c56]" />
@@ -44,7 +46,7 @@ export const ServicesHero: React.FC = () => {
             <a
               key={link.label}
               href={link.href}
-              className="bg-white hover:bg-[#f7f9ff] px-[16px] py-[8px] rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-all flex items-center gap-[6px] border border-[#dee9f6]/60"
+              className="bg-white hover:bg-[#f7f9ff] px-[16px] py-[8px] rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-all flex items-center gap-[6px]"
             >
               <span
                 className="font-bold italic text-[14px] leading-[20px] tracking-[0.72px] text-[#af8c56]"

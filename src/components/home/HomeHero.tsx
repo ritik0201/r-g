@@ -19,7 +19,7 @@ export const HomeHero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full pt-[96px] pb-[40px] sm:pt-[108px] sm:pb-[48px] lg:pt-[120px] lg:pb-[48px] bg-gradient-to-b from-[#eef5ff] to-[#f7f9ff] overflow-hidden"
+      className="relative w-full pt-[96px] pb-[40px] sm:pt-[108px] sm:pb-[48px] lg:pt-[120px] lg:pb-[48px] bg-[#F7F9FF] overflow-hidden"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[24px] items-center">

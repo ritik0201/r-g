@@ -16,7 +16,7 @@ import {
  */
 export const AboutPage: React.FC = () => {
   return (
-    <div className="pt-[72px] sm:pt-[80px] bg-white">
+    <div className="pt-[72px] sm:pt-[80px] bg-[#f7f9ff]">
       {/* 1. Page Hero */}
       <AboutHero />
 

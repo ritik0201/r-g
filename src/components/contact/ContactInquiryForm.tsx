@@ -48,7 +48,7 @@ export const ContactInquiryForm: React.FC = () => {
           fullName: formData.fullName.trim(),
           companyName: formData.companyName.trim(),
           email: formData.email.trim(),
-          phone: formData.phone.trim() ? `+91 ${formData.phone.trim()}` : '',
+          phone: formData.phone.trim() ? `'+91 ${formData.phone.trim()}` : '',
           service: formData.service,
           message: formData.message.trim(),
         }),

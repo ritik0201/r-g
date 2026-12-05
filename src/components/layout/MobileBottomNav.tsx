@@ -39,7 +39,7 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 h-[64px] bg-[rgba(250,248,244,0.9)] backdrop-blur-[24px] shadow-[0px_-1px_8px_0px_rgba(0,0,0,0.04)] px-[4px] md:hidden flex items-center"
+      className="fixed bottom-0 left-0 right-0 z-40 h-[64px] bg-[#FFFFFFF2] backdrop-blur-[24px] shadow-[0px_-1px_8px_0px_rgba(0,0,0,0.04)] px-[4px] md:hidden flex items-center"
       aria-label="Mobile Bottom Navigation"
     >
       <div className="flex items-center justify-around w-full max-w-md mx-auto">

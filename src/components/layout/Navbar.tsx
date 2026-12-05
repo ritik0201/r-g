@@ -41,10 +41,10 @@ export const Navbar: React.FC = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[24px]',
-          'h-[64px] bg-[rgba(250,248,244,0.9)] shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)]',
-          'md:h-[80px] md:bg-white/95 md:shadow-[0px_1px_8px_0px_rgba(27,42,73,0.05)]',
-          isScrolled && 'md:bg-white/95'
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[24px] bg-[#FFFFFFF2]',
+          'h-[64px] shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)]',
+          'md:h-[80px] md:shadow-[0px_1px_8px_0px_rgba(27,42,73,0.05)]',
+          isScrolled && 'bg-[#FFFFFFF2]'
         )}
       >
         <div className="container-page h-full flex items-center justify-between gap-3 sm:gap-4">

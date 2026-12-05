@@ -5,17 +5,16 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 
 /**
  * Enterprise Footer:
- * - Desktop: 4-column institutional navy footer matching Figma.
- * - Mobile: Clean light-background layout with Thane Office card matching exact mobile screenshot.
+ * Consistent #1b2a49 institutional navy footer matching Figma across mobile and desktop.
  */
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full sm:bg-[#1b2a49] sm:text-white bg-[#fbf9f5] text-slate-800 border-t border-slate-200 sm:border-[#041533]/40 pt-10 pb-20 sm:pb-6">
+    <footer className="w-full bg-[#1b2a49] text-white border-t border-[#041533]/40 pt-10 pb-[84px] md:pb-6">
       <div className="container-page">
         {/* =========================================================================
-            DESKTOP FOOTER GRID (Matches Figma 3:4767 exactly)
+            FOOTER GRID (Responsive stacked on mobile, 4-column desktop Figma 3:4767)
            ========================================================================= */}
-        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-12 gap-[24px] pb-[40px] border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-[24px] pb-[32px] sm:pb-[40px] border-b border-white/10">
           {/* Col 1: Brand & Headquarters */}
           <div className="sm:col-span-2 lg:col-span-3 space-y-[16px]">
             <Link
@@ -123,75 +122,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* =========================================================================
-            MOBILE-SPECIFIC LIGHT FOOTER LAYOUT (Matching mobile screenshot)
-           ========================================================================= */}
-        <div className="sm:hidden space-y-5 pb-6">
-          {/* Brand header on mobile */}
-          <div className="text-right">
-            <h3 className="font-heading font-black text-xl text-primary leading-tight">
-              R&amp;G
-              <br />
-              Consultancy
-            </h3>
-          </div>
-
-          <p className="text-xs text-slate-600 italic leading-relaxed">
-            &ldquo;Aligning technology and talent with business growth.&rdquo;
-          </p>
-
-          {/* Nav links row */}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-700">
-            <Link to="/" className="hover:text-[#caa264] transition-colors">
-              Home
-            </Link>
-            <Link to="/services" className="hover:text-[#caa264] transition-colors">
-              Services
-            </Link>
-            <Link to="/training" className="hover:text-[#caa264] transition-colors">
-              Training
-            </Link>
-            <Link to="/about" className="hover:text-[#caa264] transition-colors">
-              About &amp; Partners
-            </Link>
-            <Link to="/contact" className="hover:text-[#caa264] transition-colors">
-              Contact
-            </Link>
-          </div>
-
-          {/* Thane Office Box matching mobile screenshot */}
-          <div className="w-full bg-[#edf5fd] rounded-none p-4 text-left border border-sky-100 space-y-1 shadow-2xs">
-            <span className="text-xs font-bold text-primary block">
-              Thane Office
-            </span>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Lodha iThink Techno Campus, Thane (W), Maharashtra 400607
-            </p>
-            <a
-              href="tel:+912258942100"
-              className="text-xs font-semibold text-sky-800 hover:text-primary transition-colors block pt-0.5"
-            >
-              +91 (022) 5894 2100
-            </a>
-          </div>
-
-          {/* Legal and Copyright on mobile */}
-          <div className="pt-2 text-[11px] text-slate-500 space-y-1">
-            <div className="flex items-center gap-3">
-              <Link to="/contact" className="hover:text-primary transition-colors">
-                Privacy Policy
-              </Link>
-              <span>|</span>
-              <Link to="/contact" className="hover:text-primary transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-            <p>© 2024 R&amp;G Consultancy Services. All rights reserved.</p>
-          </div>
-        </div>
-
-        {/* Desktop Bottom Bar (Hidden on mobile) */}
-        <div className="hidden sm:flex pt-[16px] flex-row items-center justify-between gap-3 text-[13px] leading-[20px] text-[#8392b6] font-body">
+        {/* Bottom Legal & Copyright Bar */}
+        <div className="pt-[16px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] leading-[20px] text-[#8392b6] font-body">
           <p className="text-left">© 2024 R&amp;G Consultancy Services. All rights reserved.</p>
           <div className="flex items-center gap-[24px]">
             <Link to="/contact" className="hover:text-white transition-colors py-1">

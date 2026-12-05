@@ -31,7 +31,7 @@ export const App: React.FC = () => {
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-surface font-body text-text antialiased selection:bg-gold-200 selection:text-navy-950">
         <Navbar />
-        <main className="flex-1 pb-14 md:pb-0">
+        <main className="flex-1 pb-[64px] md:pb-0">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, PhoneCall, Calendar, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigationLinks } from '@/data/navigation';
 import { siteConfig } from '@/data/site';
@@ -10,8 +10,11 @@ import { cn } from '@/lib/utils';
 
 /**
  * Top Navigation Bar:
- * Matches Figma Desktop Header (height 80px, backdrop blur, #af8c56 bottom underline,
- * #e8c086 "Book a consultation" CTA, and dark #041533 profile badge) + Mobile Drawer.
+ * - Desktop / Laptop (md+): Exact 80px Figma Desktop Header with horizontal links,
+ *   #e8c086 "Book a consultation" CTA button, and #041533 profile badge.
+ * - Mobile (< md): Exact 64px Figma Mobile Header (3:889) with BrandLogo on left,
+ *   Hamburger menu button first + #041533 account badge second (no phone icon),
+ *   and full-height z-[60] Figma slide-in drawer (3:900) so bottom bar never overlaps it.
  */
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,8 +41,10 @@ export const Navbar: React.FC = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-[24px] shadow-[0px_1px_8px_0px_rgba(27,42,73,0.05)]',
-          isScrolled ? 'h-[72px] sm:h-[80px]' : 'h-[72px] sm:h-[80px]'
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[24px]',
+          'h-[64px] bg-[rgba(250,248,244,0.9)] shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)]',
+          'md:h-[80px] md:bg-white/95 md:shadow-[0px_1px_8px_0px_rgba(27,42,73,0.05)]',
+          isScrolled && 'md:bg-white/95'
         )}
       >
         <div className="container-page h-full flex items-center justify-between gap-3 sm:gap-4">
@@ -52,7 +57,7 @@ export const Navbar: React.FC = () => {
             <BrandLogo theme="light" size="md" />
           </Link>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links (Laptop / Desktop unchanged) */}
           <nav
             className="hidden md:flex items-center gap-[32px]"
             aria-label="Main Navigation"
@@ -81,48 +86,62 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action Cluster */}
-          <div className="flex items-center gap-[16px] shrink-0">
-            {/* CTA Button (Desktop) - #e8c086 "Book a consultation" matching Figma */}
+          <div className="flex items-center gap-[4px] md:gap-[16px] shrink-0">
+            {/* CTA Button (Laptop / Desktop) - #e8c086 "Book a consultation" matching Figma */}
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center justify-center font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[24px] py-[12px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)] rounded-[4px] transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[24px] py-[12px] bg-[#e8c086] hover:bg-[#dfb271] text-[#041533] shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)] rounded-[4px] transition-colors whitespace-nowrap"
             >
               Book a consultation
             </Link>
 
-            {/* Profile Avatar Button (Desktop matching Figma 32x32 rounded-[12px] #041533) */}
+            {/* Profile Avatar Button (Laptop / Desktop matching Figma 32x32 rounded-[12px] #041533) */}
             <Link
               to="/contact"
-              className="hidden sm:flex size-[32px] rounded-[12px] bg-[#041533] text-white items-center justify-center hover:bg-[#1b2a49] transition-colors shadow-2xs"
+              className="hidden md:flex size-[32px] rounded-[12px] bg-[#041533] text-white items-center justify-center hover:bg-[#1b2a49] transition-colors shadow-2xs"
               aria-label="Client portal"
             >
               <User className="w-3.5 h-3.5" />
             </Link>
 
-            {/* Mobile Header Quick Dial Button */}
-            <Link
-              to="/contact"
-              className="md:hidden w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-light transition-colors shadow-sm"
-              aria-label="Contact advisory desk"
-            >
-              <PhoneCall className="w-4 h-4" />
-            </Link>
-
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Action 1: Hamburger Menu Button (First icon matching Figma 3:893) */}
             <button
               type="button"
               onClick={toggle}
-              className="md:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-primary hover:bg-slate-100 border border-slate-200 focus-visible:outline-primary shrink-0 transition-colors"
+              className="md:hidden size-[44px] flex items-center justify-center rounded-[4px] hover:bg-black/5 focus-visible:outline-primary shrink-0 transition-colors cursor-pointer"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
             >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <img
+                src={
+                  isOpen
+                    ? '/images/icon-figma-mob-close.svg'
+                    : '/images/icon-figma-mob-menu.svg'
+                }
+                alt=""
+                aria-hidden="true"
+                className={isOpen ? 'size-[14px]' : 'w-[18px] h-[12px]'}
+              />
             </button>
+
+            {/* Mobile Action 2: Account Icon Badge (Second icon matching Figma 3:897) */}
+            <Link
+              to="/contact"
+              className="md:hidden ml-[4px] size-[32px] rounded-[12px] bg-[#041533] text-white flex items-center justify-center hover:bg-[#1b2a49] transition-colors shrink-0"
+              aria-label="Account portal"
+            >
+              <img
+                src="/images/icon-figma-mob-account.svg"
+                alt=""
+                aria-hidden="true"
+                className="size-[12px]"
+              />
+            </Link>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer (Matches user mobile screenshot) */}
+      {/* Mobile Drawer (z-[60] above MobileBottomNav so bottom never overlaps) */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -132,33 +151,46 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={close}
-              className="fixed inset-0 z-50 bg-navy-950/50 backdrop-blur-xs md:hidden"
+              className="fixed inset-0 z-[60] bg-[rgba(4,21,51,0.4)] backdrop-blur-[4px] md:hidden"
               aria-hidden="true"
             />
 
-            {/* Slide-in Menu Drawer */}
+            {/* Slide-in Menu Drawer (Matches Figma 3:901) */}
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[280px] xs:max-w-[300px] bg-white shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto md:hidden"
+              className="fixed top-0 right-0 bottom-0 z-[60] w-[325px] max-w-[85vw] bg-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] flex flex-col justify-between overflow-y-auto md:hidden"
             >
-              <div>
-                {/* Header in Drawer with Close Button */}
-                <div className="flex items-center justify-end pb-4 border-b border-slate-100">
+              <div className="p-[24px]">
+                {/* Drawer Header with Logo & Close Button */}
+                <div className="flex items-center justify-between pb-[16px]">
+                  <Link
+                    to="/"
+                    onClick={close}
+                    className="flex items-center min-w-0 shrink"
+                    aria-label={`${siteConfig.name} Home`}
+                  >
+                    <BrandLogo theme="light" size="sm" />
+                  </Link>
                   <button
                     type="button"
                     onClick={close}
-                    className="p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors"
+                    className="w-[42px] h-[44px] flex items-center justify-center rounded-[4px] hover:bg-slate-100 transition-colors cursor-pointer"
                     aria-label="Close menu"
                   >
-                    <X className="w-5 h-5" />
+                    <img
+                      src="/images/icon-figma-mob-close.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="size-[14px]"
+                    />
                   </button>
                 </div>
 
                 {/* Nav Links List */}
-                <nav className="flex flex-col py-6 space-y-3">
+                <nav className="flex flex-col pt-[16px] gap-[4px]">
                   {[
                     { label: 'Home', href: '/' },
                     { label: 'Services', href: '/services' },
@@ -177,10 +209,10 @@ export const Navbar: React.FC = () => {
                         to={link.href}
                         onClick={close}
                         className={cn(
-                          'text-base font-semibold py-1.5 transition-colors block text-left',
+                          'h-[44px] px-[4px] flex items-center font-body text-[17px] leading-[24px] transition-colors text-left',
                           isActive
-                            ? 'text-primary font-bold'
-                            : 'text-slate-700 hover:text-primary'
+                            ? 'text-[#041533] font-bold'
+                            : 'text-[#121d26] font-semibold hover:text-[#041533]'
                         )}
                       >
                         {link.label}
@@ -189,30 +221,35 @@ export const Navbar: React.FC = () => {
                   })}
                 </nav>
 
-                {/* Golden "Book a consultation" button */}
-                <Link
-                  to="/contact"
-                  onClick={close}
-                  className="w-full bg-[#d8af3a] hover:bg-[#c59c25] text-navy-950 font-heading font-bold text-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all"
-                >
-                  <Calendar className="w-4 h-4 text-navy-950" />
-                  <span>Book a consultation</span>
-                </Link>
+                {/* Golden "Book a consultation" CTA button */}
+                <div className="pt-[24px]">
+                  <Link
+                    to="/contact"
+                    onClick={close}
+                    className="w-full h-[48px] bg-[#e8c086] hover:bg-[#dfb271] text-[#211300] font-body font-semibold text-[14px] leading-[20px] tracking-[0.56px] px-[16px] rounded-[2px] flex items-center justify-center gap-[8px] transition-all"
+                  >
+                    <img
+                      src="/images/icon-figma-mob-cal.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-[15px] h-[16.667px] shrink-0"
+                    />
+                    <span>Book a consultation</span>
+                  </Link>
+                </div>
               </div>
 
-              {/* Drawer Footer Box (Thane Office) */}
-              <div className="pt-6 border-t border-slate-100">
-                <div className="bg-[#eef4fb] rounded-xl p-3.5 text-left border border-blue-100/80">
-                  <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                    Thane Office
-                  </span>
-                  <a
-                    href="mailto:contact@rgconsultancy.in"
-                    className="text-xs font-semibold text-primary hover:underline block break-all"
-                  >
-                    advisory@rgconsultancy.com
-                  </a>
-                </div>
+              {/* Drawer Footer Box (Thane Office matching Figma 3:926) */}
+              <div className="bg-[#ecf4ff] p-[24px] flex flex-col gap-[4px] shrink-0">
+                <span className="font-body font-semibold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#45464e]">
+                  THANE OFFICE
+                </span>
+                <a
+                  href="mailto:advisory@rgconsultancy.com"
+                  className="font-body font-normal text-[13px] leading-[20px] text-[#45464e] hover:text-[#041533] transition-colors break-all"
+                >
+                  advisory@rgconsultancy.com
+                </a>
               </div>
             </motion.div>
           </>

@@ -38,27 +38,29 @@ export const ServicesHero: React.FC = () => {
         </div>
 
         {/* Quick Jump Navigation Pills */}
-        <div className="flex flex-wrap items-center gap-[12px] pt-[16px]">
-          <span className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.6px] uppercase text-[#45464e] pr-[8px] hidden sm:inline">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-[12px] pt-[16px]">
+          <span className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.6px] uppercase text-[#45464e] sm:pr-[8px]">
             JUMP TO PRACTICE:
           </span>
-          {jumpLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="bg-white hover:bg-[#f7f9ff] px-[16px] py-[8px] rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-all flex items-center gap-[6px]"
-            >
-              <span
-                className="font-bold italic text-[14px] leading-[20px] tracking-[0.72px] text-[#af8c56]"
-                style={{ fontFamily: 'var(--font-serif-accent)' }}
+          <div className="grid grid-cols-2 gap-[10px] sm:contents">
+            {jumpLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="bg-white hover:bg-[#f7f9ff] px-[10px] sm:px-[16px] py-[10px] sm:py-[8px] rounded-[2px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-all flex items-center gap-[6px]"
               >
-                {link.num}
-              </span>
-              <span className="font-body font-semibold text-[12px] leading-[16px] tracking-[0.72px] text-[#041533]">
-                {link.label}
-              </span>
-            </a>
-          ))}
+                <span
+                  className="font-bold italic text-[14px] leading-[20px] tracking-[0.72px] text-[#af8c56] shrink-0"
+                  style={{ fontFamily: 'var(--font-serif-accent)' }}
+                >
+                  {link.num}
+                </span>
+                <span className="font-body font-semibold text-[11px] sm:text-[12px] leading-[15px] sm:leading-[16px] tracking-[0.4px] sm:tracking-[0.72px] text-[#041533]">
+                  {link.label}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

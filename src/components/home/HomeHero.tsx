@@ -42,10 +42,11 @@ export const HomeHero: React.FC = () => {
             </div>
 
             {/* Commanding Headline */}
-            <h1 className="font-heading font-bold text-[#041533] text-4xl sm:text-5xl lg:text-[56px] leading-[1.16] lg:leading-[68px] tracking-[-1.4px] pb-[16px]">
-              Technology.
-              <br />
-              Talent.
+            <h1 className="font-heading font-bold text-[#041533] text-[27px] xs:text-[30px] sm:text-5xl lg:text-[56px] leading-[1.18] lg:leading-[68px] tracking-[-0.8px] sm:tracking-[-1.4px] pb-[16px]">
+              <span className="whitespace-nowrap sm:whitespace-normal">
+                Technology. <br className="hidden sm:inline" />
+                Talent.
+              </span>
               <br />
               <span
                 className="italic font-normal text-[#af8c56]"

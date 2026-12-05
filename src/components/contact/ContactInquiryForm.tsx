@@ -39,8 +39,8 @@ export const ContactInquiryForm: React.FC = () => {
 
   return (
     <div className="bg-white rounded-[8px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] p-[24px] sm:p-[40px]">
-      <div className="flex items-center justify-between gap-3 pb-[8px]">
-        <h2 className="font-heading font-bold text-xl sm:text-[22px] leading-[32px] text-[#041533]">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 pb-[8px]">
+        <h2 className="font-heading font-bold text-[19px] xs:text-xl sm:text-[22px] leading-[32px] text-[#041533] whitespace-nowrap sm:whitespace-normal">
           Send an Advisory Inquiry
         </h2>
         <span className="bg-[#1b2a49] text-[#e8c086] font-body font-medium text-[11px] leading-[14px] tracking-[0.55px] uppercase px-[8px] py-[2px] rounded-[2px] shrink-0">

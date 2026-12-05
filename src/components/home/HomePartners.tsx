@@ -66,16 +66,18 @@ export const HomePartners: React.FC = () => {
               className="bg-white rounded-[4px] p-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] flex flex-col justify-between"
             >
               <div>
-                <div
-                  className="bg-[#e4effc] size-[40px] rounded-[2px] flex items-center justify-center mb-[16px] font-bold text-[15px] leading-[24px] text-[#041533]"
-                  style={{ fontFamily: 'var(--font-serif-accent)' }}
-                >
-                  {partner.monogram}
-                </div>
+                <div className="flex items-center gap-[12px] mb-[12px] md:block md:mb-0">
+                  <div
+                    className="bg-[#e4effc] size-[40px] rounded-[2px] flex items-center justify-center shrink-0 md:mb-[16px] font-bold text-[15px] leading-[24px] text-[#041533]"
+                    style={{ fontFamily: 'var(--font-serif-accent)' }}
+                  >
+                    {partner.monogram}
+                  </div>
 
-                <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#306576] block mb-[4px]">
-                  {partner.badge}
-                </span>
+                  <span className="font-body font-bold text-[11px] leading-[14px] tracking-[0.55px] uppercase text-[#306576] md:block md:mb-[4px]">
+                    {partner.badge}
+                  </span>
+                </div>
 
                 <h3 className="font-body font-bold text-[20px] leading-[28px] text-[#041533] mb-[8px]">
                   {partner.name}

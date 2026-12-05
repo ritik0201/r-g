@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, ChevronDown, Play } from 'lucide-react';
+import { CheckCircle2, Lock, ChevronDown, Play, AlertCircle } from 'lucide-react';
+
+const GOOGLE_SCRIPT_URL = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || '').trim();
 
 /**
  * Advisory Inquiry Form Component for Contact page:
  * Direct routing form with corporate confidentiality NDA box,
- * live validation, and instant dispatch indicator matching exact Figma design.
+ * live validation, Google Sheets Apps Script integration, and dispatch indicator.
  */
 export const ContactInquiryForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -18,14 +20,62 @@ export const ContactInquiryForm: React.FC = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+
+    if (
+      !GOOGLE_SCRIPT_URL ||
+      GOOGLE_SCRIPT_URL.includes('YOUR_DEPLOYMENT_ID')
+    ) {
+      setSubmitError(
+        'Google Sheet webhook is not configured yet. Please set VITE_GOOGLE_SCRIPT_URL in your .env file.'
+      );
+      return;
+    }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        // Using text/plain avoids CORS preflight OPTIONS failure with Google Apps Script Web Apps
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          companyName: formData.companyName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() ? `+91 ${formData.phone.trim()}` : '',
+          service: formData.service,
+          message: formData.message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const rawText = await response.text();
+      if (rawText) {
+        const result = JSON.parse(rawText) as { status?: string; message?: string };
+        if (result.status === 'error') {
+          throw new Error(result.message || 'Unable to record inquiry.');
+        }
+      }
+
       setIsSubmitted(true);
-    }, 700);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your inquiry right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -239,6 +289,16 @@ export const ContactInquiryForm: React.FC = () => {
               guidelines. We never share proprietary correspondence.
             </p>
           </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="p-3 rounded-[4px] bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-2.5"
+            >
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
 
           {/* Row 6: Dispatch Action Strip matching Figma */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3.5 pt-[8px]">
